@@ -7,11 +7,62 @@ import { solutionBySlug } from "@/data/solutions";
 import Photo, { Tag } from "@/components/Photo";
 import { audiencePhoto } from "@/data/photos";
 import { InfographicSection, ServiceInfographic } from "@/components/infographics/Panels";
+import { PeopleBand, type BandChip } from "@/components/People";
+import type { PhotoKey } from "@/data/photos";
+
+// The human side of each audience group: who is on the other end of the forecast.
+const groupBand: Record<string, { photo: PhotoKey; eyebrow: string; title: string; body: string; chips: BandChip[] }> = {
+  advisors: {
+    photo: "conversation",
+    eyebrow: "Across the table",
+    title: "Walk into the renewal with next year already on the table.",
+    body: "Your clients see which members are driving cost, and the plan to manage them, before the numbers arrive.",
+    chips: [
+      { face: "hrLead", label: "Employer client", value: "Sees next year's claims today", ring: "safe" },
+      { face: "broker", label: "Consultant", value: "Renewal built on the forecast", ring: "safe" },
+      { face: "memberSam", label: "Plan member", value: "Reached before the claim", ring: "safe", dark: true },
+    ],
+  },
+  risk: {
+    photo: "workforce",
+    eyebrow: "Behind the budget",
+    title: "Every line in the claims budget is someone who shows up to work.",
+    body: "The forecast names the members whose costs are about to rise, so the plan can help them while it is still cheap to.",
+    chips: [
+      { face: "memberLee", label: "Plan member", value: "Rising risk, flagged 9 months early", ring: "watch" },
+      { face: "hrLead", label: "Benefits manager", value: "Budget set from the forecast", ring: "safe" },
+      { face: "underwriter", label: "Stop-loss", value: "Shock loss seen before renewal", ring: "safe", dark: true },
+    ],
+  },
+  clinical: {
+    photo: "bedside",
+    eyebrow: "In the exam room",
+    title: "Know which patient to see first, and what they need when you do.",
+    body: "Risk, gaps in care and medication compliance for each patient, ready before the visit and inside the EMR.",
+    chips: [
+      { face: "memberGrey", label: "Patient", value: "Readmission risk: high", ring: "risk" },
+      { face: "nurseBlue", label: "Nurse", value: "Outreach call today", ring: "safe" },
+      { face: "physician", label: "Physician", value: "Gaps reviewed before the visit", ring: "safe", dark: true },
+    ],
+  },
+  programs: {
+    photo: "outdoors",
+    eyebrow: "Program outcomes",
+    title: "Prove your program changed someone's year.",
+    body: "Track every participant against the cost HRM predicted for them. The gap is the outcome you report.",
+    chips: [
+      { face: "memberJo", label: "Participant", value: "Engaged in week two", ring: "watch" },
+      { face: "coach", label: "Coach", value: "Ahead of predicted baseline", ring: "safe" },
+      { face: "analyst", label: "Outcome report", value: "Cost below predicted, month by month", ring: "safe", dark: true },
+    ],
+  },
+};
 
 export default function AudiencePage({ slug }: { slug: string }) {
   const a = audienceBySlug(slug);
   const group = audienceGroups.find((g) => g.id === a.group)!;
   const siblings = audiencesInGroup(a.group).filter((s) => s.slug !== slug);
+  const band = groupBand[a.group];
 
   return (
     <Layout
@@ -20,6 +71,7 @@ export default function AudiencePage({ slug }: { slug: string }) {
         body: `Tell us about your organization and we'll show you what Health Risk Monitor would surface in your own data: the forecast, the members driving it, and what ${a.name.toLowerCase()} typically do next.`,
         query: `type=${a.slug}`,
         secondary: { label: "See all audiences", to: "/who-we-serve/" },
+        photo: band?.photo === "outdoors" ? "family" : "couple",
       }}
     >
       <PageHero
@@ -55,6 +107,8 @@ export default function AudiencePage({ slug }: { slug: string }) {
           ))}
         </div>
       </section>
+
+      {band && <PeopleBand photo={band.photo} eyebrow={band.eyebrow} title={band.title} body={band.body} chips={band.chips} caption="Illustrative people" align={a.group === "clinical" ? "right" : "left"} />}
 
       {/* 18 months */}
       <section className="border-y border-rule bg-white">

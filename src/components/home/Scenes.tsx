@@ -3,23 +3,34 @@ import { clamp, ease, lerp, mix, seg } from "@/lib/progress";
 import { clients, testimonials } from "@/data/site";
 import { Arrow } from "../Icons";
 import Pinned, { Phases } from "./Pinned";
+import Scene from "../Scene";
+import { Avatar } from "../People";
+import { faceSrc, photos, photoSrc, type PhotoKey } from "@/data/photos";
 
-// The home page's scroll scenes, in story order. Each is pinned while its visual plays out; copy is
-// one headline and at most one sentence per phase. Figures are illustrative unless marked otherwise.
+/** Full-bleed layer for a scene whose content sits inside .wrap. */
+const bleed = { left: "calc(50% - 50vw)", right: "calc(50% - 50vw)" } as const;
+
+// Pinned scroll scenes. Each is pinned while its visual plays out; copy is one headline and at most one
+// sentence per phase. Figures are illustrative unless marked otherwise.
+// Home uses ConnectScene and AudienceScene (numbered via `n`). The rest live on the page they belong to:
+// RiskScene → /healthcare-predictive-analytics/, LossScene → /our-software/,
+// ProofScene → /testimonials-and-impact/, MissionScene → /who-we-are/.
 
 const mono = { fontFamily: "JetBrains Mono, monospace" } as const;
 const sans = { fontFamily: "Instrument Sans, sans-serif" } as const;
 const phaseOf = (p: number, n: number) => Math.min(n - 1, Math.floor(p * n * 1.02));
 
-function Kicker({ n, children, dark }: { n: string; children: string; dark?: boolean }) {
+/** Chapter label. The home page numbers its chapters; inner pages that reuse a scene leave `n` out. */
+function Kicker({ n, children, dark }: { n?: string; children: string; dark?: boolean }) {
   return (
     <p className={`font-mono text-[11px] uppercase tracking-eyebrow ${dark ? "text-cyan" : "text-cyan-deep"}`}>
-      {n} · {children}
+      {n ? `${n} · ` : ""}
+      {children}
     </p>
   );
 }
 
-/* ─────────────────────────── 01 · The risk ─────────────────────────── */
+/* ─────────────────────────── The risk ─────────────────────────── */
 
 let seed = 7;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -27,8 +38,11 @@ const dots = Array.from({ length: 100 }, (_, i) => ({ i, r: rnd() }));
 const byRisk = [...dots].sort((a, b) => b.r - a.r).map((d) => d.i);
 const chronic = new Set(byRisk.slice(0, 20));
 const catastrophic = new Set(byRisk.slice(0, 5));
+// The catastrophic five turn out to be people.
+const fiveFaces: PhotoKey[] = ["member0417", "memberGrey", "memberRose", "memberLee", "memberAna"];
+const faceOf = new Map(byRisk.slice(0, 5).map((d, k) => [d, fiveFaces[k]]));
 
-export function RiskScene() {
+export function RiskScene({ n }: { n?: string }) {
   return (
     <Pinned vh={300} id="problem" labelledBy="risk-title" chapter="The risk" tone="risk" dark>
       {(p) => {
@@ -37,9 +51,12 @@ export function RiskScene() {
         const b = seg(p, 0.6, 0.8);
         return (
           <div className="wrap relative grid flex-1 content-center gap-8 py-6 lg:grid-cols-12 lg:items-center">
+            <div className="pointer-events-none absolute inset-y-0" style={bleed} aria-hidden="true">
+              <Scene photo="workforce" tone="dark" side="full" strength={lerp(0.36, 0.14, a)} />
+            </div>
             <div className="grain-light pointer-events-none absolute inset-0" aria-hidden="true" />
             <div className="relative lg:col-span-5">
-              <Kicker n="01" dark>
+              <Kicker n={n} dark>
                 The risk
               </Kicker>
               <h2 id="risk-title" className="sr-only">
@@ -58,6 +75,13 @@ export function RiskScene() {
 
             <div className="relative lg:col-span-7">
               <svg viewBox="0 0 640 420" className="mx-auto block w-full max-w-[640px]" role="img" aria-label="100 plan members: 20 with chronic disease drive 84% of claims cost; 5 become catastrophic.">
+                <defs>
+                  {[...faceOf.keys()].map((i) => (
+                    <clipPath key={i} id={`face-${i}`}>
+                      <circle cx={30 + (i % 10) * 34} cy={30 + Math.floor(i / 10) * 34} r={lerp(8, 15, b)} />
+                    </clipPath>
+                  ))}
+                </defs>
                 {/* Member grid */}
                 {dots.map((d) => {
                   const x = 30 + (d.i % 10) * 34;
@@ -69,12 +93,27 @@ export function RiskScene() {
                   return (
                     <g key={d.i} opacity={0.35 + wave * 0.65}>
                       {isX && b > 0 && <circle cx={x} cy={y} r={8 + b * 10} fill="#D9532F" opacity={0.18 * b} />}
-                      <circle cx={x} cy={y} r={isX ? lerp(8, 11, b) : 8} fill={color} />
+                      <circle cx={x} cy={y} r={isX ? lerp(8, 15, b) : 8} fill={color} />
+                      {isX && b > 0 && (
+                        <>
+                          <image
+                            href={faceSrc(photos[faceOf.get(d.i)!], 64)}
+                            x={x - 15}
+                            y={y - 15}
+                            width={30}
+                            height={30}
+                            clipPath={`url(#face-${d.i})`}
+                            preserveAspectRatio="xMidYMid slice"
+                            opacity={b}
+                          />
+                          <circle cx={x} cy={y} r={lerp(8, 15, b)} fill="none" stroke="#D9532F" strokeWidth={2.5} />
+                        </>
+                      )}
                     </g>
                   );
                 })}
                 <text x={30} y={385} fill="white" fillOpacity={0.55} fontSize={12} letterSpacing="1" style={mono}>
-                  100 PLAN MEMBERS
+                  {b > 0.5 ? "5 PEOPLE · A YEAR FROM A CATASTROPHIC CLAIM" : "100 PLAN MEMBERS · EVERY DOT IS A PERSON"}
                 </text>
 
                 {/* Share bars */}
@@ -104,20 +143,20 @@ export function RiskScene() {
   );
 }
 
-/* ─────────────────────────── 02 · The connection ─────────────────────────── */
+/* ─────────────────────────── The connection ─────────────────────────── */
 
-const sources = [
-  { name: "Claims payers", sub: "Medical claims", from: [-40, -30] },
-  { name: "Pharmacy (PBM)", sub: "Rx claims", from: [140, -40] },
-  { name: "Stop-loss carriers", sub: "Large-claim exposure", from: [150, 120] },
-  { name: "Clinical teams", sub: "EMR, labs, biometrics", from: [60, 150] },
-  { name: "Wellness programs", sub: "Engagement", from: [-50, 130] },
-  { name: "Provider networks", sub: "Network data", from: [-60, 40] },
+const sources: { name: string; sub: string; from: number[]; face: PhotoKey }[] = [
+  { name: "Claims payers", sub: "Medical claims", from: [-40, -30], face: "admin" },
+  { name: "Pharmacy (PBM)", sub: "Rx claims", from: [140, -40], face: "memberMia" },
+  { name: "Stop-loss carriers", sub: "Large-claim exposure", from: [150, 120], face: "underwriter" },
+  { name: "Clinical teams", sub: "EMR, labs, biometrics", from: [60, 150], face: "physician" },
+  { name: "Wellness programs", sub: "Engagement", from: [-50, 130], face: "coach" },
+  { name: "Provider networks", sub: "Network data", from: [-60, 40], face: "doctorPark" },
 ];
 
-export function ConnectScene() {
+export function ConnectScene({ n, id }: { n?: string; id?: string }) {
   return (
-    <Pinned vh={240} labelledBy="connect-title" chapter="The connection" tone="watch">
+    <Pinned vh={240} id={id} labelledBy="connect-title" chapter="The connection" tone="watch">
       {(p) => {
         const fly = ease(seg(p, 0.05, 0.4));
         const wire = seg(p, 0.3, 0.6);
@@ -125,7 +164,7 @@ export function ConnectScene() {
         return (
           <div className="wrap relative grid flex-1 content-center gap-8 py-6 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-4">
-              <Kicker n="02">What HCRM does</Kicker>
+              <Kicker n={n}>What HCRM does</Kicker>
               <h2 id="connect-title" className="mt-4 font-serif text-[clamp(1.8rem,3.4vw,2.8rem)] font-light leading-[1.08]">
                 One source of truth for your whole plan.
               </h2>
@@ -166,11 +205,14 @@ export function ConnectScene() {
                   return (
                     <div
                       key={s.name}
-                      className="absolute -translate-x-1/2 -translate-y-1/2 rounded-xl border border-rule bg-white px-3 py-2 text-center shadow-sm"
+                      className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-xl border border-rule bg-white px-3 py-2 shadow-sm sm:py-1.5 sm:pl-1.5"
                       style={{ left: `${x}%`, top: `${y}%`, opacity: lerp(0.15, 1, fly) }}
                     >
-                      <p className="whitespace-nowrap text-[11.5px] font-semibold leading-tight sm:text-[13px]">{s.name}</p>
-                      <p className="hidden whitespace-nowrap text-[11px] text-dim sm:block">{s.sub}</p>
+                      <Avatar name={s.face} size={30} className="!hidden sm:!inline-block" />
+                      <span className="text-center sm:text-left">
+                        <span className="block whitespace-nowrap text-[11.5px] font-semibold leading-tight sm:text-[13px]">{s.name}</span>
+                        <span className="hidden whitespace-nowrap text-[11px] text-dim sm:block">{s.sub}</span>
+                      </span>
                     </div>
                   );
                 })}
@@ -186,11 +228,14 @@ export function ConnectScene() {
 
                 {/* Output: one member, one record */}
                 <div
-                  className="absolute bottom-3 right-3 rounded-xl bg-navy-night px-3.5 py-2.5 text-white shadow-xl sm:bottom-5 sm:right-5"
+                  className="absolute bottom-3 right-3 flex items-center gap-3 rounded-2xl bg-navy-night py-2 pl-2 pr-3.5 text-white shadow-xl sm:bottom-5 sm:right-5"
                   style={{ opacity: out, transform: `translateY(${(1 - out) * 14}px)` }}
                 >
-                  <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-cyan">Member 0417 · one record</p>
-                  <p className="mt-0.5 text-[12.5px] font-medium sm:text-[13.5px]">Medical + Rx + clinical + wellness</p>
+                  <Avatar name="member0417" size={40} ring="watch" />
+                  <span>
+                    <span className="block font-mono text-[9.5px] uppercase tracking-[0.12em] text-cyan">Member 0417 · one record</span>
+                    <span className="mt-0.5 block text-[12.5px] font-medium sm:text-[13.5px]">Medical + Rx + clinical + wellness</span>
+                  </span>
                 </div>
               </div>
             </div>
@@ -201,7 +246,7 @@ export function ConnectScene() {
   );
 }
 
-/* ─────────────────────────── 04 · The loss, avoided ─────────────────────────── */
+/* ─────────────────────────── The loss, avoided ─────────────────────────── */
 
 const unmanaged = [420, 380, 450, 400, 520, 480, 560, 610, 700, 35730, 900, 650];
 const managed = [420, 520, 610, 480, 450, 430, 420, 400, 410, 390, 400, 380];
@@ -219,7 +264,7 @@ function line(data: number[], head: number) {
   return pts.join(" ");
 }
 
-export function LossScene() {
+export function LossScene({ n }: { n?: string }) {
   return (
     <Pinned vh={300} labelledBy="loss-title" chapter="The loss, avoided" tone="safe" dark>
       {(p) => {
@@ -233,7 +278,7 @@ export function LossScene() {
           <div className="wrap relative grid flex-1 content-center gap-6 py-6 lg:grid-cols-12 lg:items-center">
             <div className="grain-light pointer-events-none absolute inset-0" aria-hidden="true" />
             <div className="relative lg:col-span-4">
-              <Kicker n="04" dark>
+              <Kicker n={n} dark>
                 Loss mitigation
               </Kicker>
               <h2 id="loss-title" className="sr-only">
@@ -247,7 +292,29 @@ export function LossScene() {
                   { title: <>With HCRM: flagged early. <span className="text-cyan">Claim avoided.</span></>, body: "A care manager called. The gaps closed. The claim never came." },
                 ]}
               />
-              <div className="mt-8 flex items-end gap-6">
+              {/* Member 0417, in grayscale while nobody is watching, in color once HCRM reaches them */}
+              <div className="mt-8 flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-3 pr-5">
+                <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl">
+                  <img
+                    src={photoSrc(photos.member0417, 160, 192) + "&crop=faces"}
+                    alt="Member 0417, an illustrative plan member"
+                    width={80}
+                    height={96}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                    style={{ filter: `grayscale(${1 - ghost}) contrast(${1.1 - ghost * 0.1})` }}
+                  />
+                  <span className="absolute inset-0 rounded-xl" style={{ boxShadow: `inset 0 0 0 2px ${mix("#D9532F", "#00A4E4", ghost)}` }} />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/55">Member 0417 · diabetes · 58</p>
+                  <p className="mt-1 text-[15px] font-medium leading-snug text-white">
+                    {ph === 0 ? (h1 > 8.8 ? "In the ER in October." : "Missing care nobody notices.") : h2 >= 4 ? "Gaps closed. Still at work." : "Flagged in February."}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-6 flex items-end gap-6">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-signal">Without</p>
                   <p className={`font-serif text-[2.4rem] font-light leading-none ${ph ? "text-white/40 line-through decoration-signal/70" : ""}`}>${Math.round(spent1).toLocaleString("en-US")}</p>
@@ -260,6 +327,18 @@ export function LossScene() {
             </div>
 
             <div className="relative lg:col-span-8">
+              {/* The care manager's call lands with that point on the managed line */}
+              <div
+                className="absolute -top-5 right-3 z-10 hidden items-center gap-3 rounded-2xl bg-white py-2 pl-2 pr-4 text-ink shadow-[0_24px_50px_-20px_rgba(0,0,0,0.7)] sm:flex lg:-right-6"
+                style={{ opacity: seg(h2, 1.6, 2.2), transform: `translateY(${(1 - seg(h2, 1.6, 2.2)) * 14}px)` }}
+                aria-hidden="true"
+              >
+                <Avatar name="careManager" size={46} ring="safe" />
+                <span>
+                  <span className="block font-mono text-[9.5px] uppercase tracking-[0.12em] text-cyan-deep">Care manager · March</span>
+                  <span className="block text-[13.5px] font-semibold">&ldquo;Let's get your A1C checked this week.&rdquo;</span>
+                </span>
+              </div>
               <div className="overflow-hidden rounded-[1.25rem] border border-white/10 bg-white/[0.04]">
                 <div className="flex items-center gap-3 border-b border-white/10 px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-[0.12em]">
                   <span className="text-cyan">Member 0417 · 12-month claims</span>
@@ -309,7 +388,9 @@ export function LossScene() {
   );
 }
 
-/* ─────────────────────────── 05 · Who it protects ─────────────────────────── */
+/* ─────────────────────────── Who it protects ─────────────────────────── */
+
+const icpPhoto: PhotoKey[] = ["brokers", "review", "factory", "boardroom", "couple", "bloodPressure", "outdoors", "population"];
 
 const icp = [
   { name: "Brokers & consultants", job: "Win renewals with forecasts, not hindsight.", metric: "Renewal forecast", to: "/health-insurance-consultants-2/", viz: "line" },
@@ -374,7 +455,7 @@ function MiniViz({ kind, on }: { kind: string; on: number }) {
   }
 }
 
-export function AudienceScene() {
+export function AudienceScene({ n }: { n?: string }) {
   return (
     <Pinned vh={340} labelledBy="icp-title" chapter="Who it protects" tone="safe" className="bg-paper2">
       {(p) => {
@@ -382,7 +463,7 @@ export function AudienceScene() {
         return (
           <div className="relative flex flex-1 flex-col justify-center gap-8 py-6">
             <div className="wrap">
-              <Kicker n="05">Who it protects</Kicker>
+              <Kicker n={n}>Who it protects</Kicker>
               <h2 id="icp-title" className="mt-4 max-w-3xl font-serif text-[clamp(1.8rem,3.4vw,2.8rem)] font-light leading-[1.08]">
                 Built for everyone who carries health-cost risk.
               </h2>
@@ -399,13 +480,28 @@ export function AudienceScene() {
                     <li key={c.name} className="w-[78vw] max-w-[340px] shrink-0">
                       <Link
                         to={c.to}
-                        className="group flex h-full flex-col rounded-[1.25rem] border border-rule bg-white p-6 transition-shadow hover:shadow-xl"
+                        className="group flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-rule bg-white transition-shadow hover:shadow-xl"
                         style={{ transform: `translateY(${(1 - on) * 14}px)` }}
                       >
+                        <div className="relative h-28 overflow-hidden bg-paper2 sm:h-32">
+                          <img
+                            src={photoSrc(photos[icpPhoto[i]], 680, 260)}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            className="absolute inset-0 h-full w-full object-cover"
+                            style={{
+                              objectPosition: photos[icpPhoto[i]].pos ?? "50% 50%",
+                              transform: `scale(${lerp(1.16, 1, Math.max(on, t >= 0.999 ? 1 : 0))})`,
+                              filter: `saturate(${lerp(0.35, 1, Math.max(on, t >= 0.999 ? 1 : 0))})`,
+                            }}
+                          />
+                        </div>
+                        <div className="flex flex-1 flex-col p-6">
                         <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-dim">
                           {String(i + 1).padStart(2, "0")} · {c.metric}
                         </p>
-                        <div className="mt-4 h-[84px]">
+                        <div className="mt-4 h-[64px]">
                           <MiniViz kind={c.viz} on={Math.max(on, t >= 0.999 ? 1 : 0)} />
                         </div>
                         <h3 className="mt-5 font-serif text-[1.45rem] leading-tight">{c.name}</h3>
@@ -413,6 +509,7 @@ export function AudienceScene() {
                         <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[14px] font-semibold text-navy">
                           See how <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                         </span>
+                        </div>
                       </Link>
                     </li>
                   );
@@ -431,9 +528,9 @@ export function AudienceScene() {
   );
 }
 
-/* ─────────────────────────── 06 · Proof ─────────────────────────── */
+/* ─────────────────────────── Proof ─────────────────────────── */
 
-export function ProofScene() {
+export function ProofScene({ n }: { n?: string }) {
   const quote = testimonials[0];
   return (
     <Pinned vh={240} labelledBy="proof-title" chapter="Proof" tone="safe" dark>
@@ -443,10 +540,13 @@ export function ProofScene() {
         const q = seg(p, 0.65, 0.8);
         return (
           <div className="wrap relative flex flex-1 flex-col justify-center gap-10 py-6">
+            <div className="pointer-events-none absolute inset-y-0" style={bleed} aria-hidden="true">
+              <Scene photo="population" tone="dark" side="right" strength={lerp(0.16, 0.34, a)} />
+            </div>
             <div className="grain-light pointer-events-none absolute inset-0" aria-hidden="true" />
             <div className="relative flex flex-wrap items-end justify-between gap-4">
               <div>
-                <Kicker n="06" dark>
+                <Kicker n={n} dark>
                   Proof
                 </Kicker>
                 <h2 id="proof-title" className="mt-4 font-serif text-[clamp(1.8rem,3.4vw,2.8rem)] font-light leading-[1.08] text-white">
@@ -499,12 +599,19 @@ export function ProofScene() {
   );
 }
 
-/* ─────────────────────────── 07 · Mission ─────────────────────────── */
+/* ─────────────────────────── Mission ─────────────────────────── */
+
+// Photos stacked beside the mission, each rising at its own speed as the words fill in.
+const missionStack: { photo: PhotoKey; cls: string; speed: number }[] = [
+  { photo: "family", cls: "left-0 top-[9%] w-[62%] aspect-[4/5]", speed: 120 },
+  { photo: "careVisit", cls: "right-0 top-[30%] w-[56%] aspect-[4/5]", speed: 220 },
+  { photo: "worker", cls: "left-[10%] top-[62%] w-[48%] aspect-square", speed: 320 },
+];
 
 const missionText =
   "We help health plans of every size see cost and risk coming, act before the claim, and stay financially stable. A claim avoided is money saved.";
 
-export function MissionScene() {
+export function MissionScene({ n }: { n?: string }) {
   const words = missionText.split(" ");
   return (
     <Pinned vh={220} labelledBy="mission-title" chapter="Our mission" tone="safe">
@@ -512,9 +619,31 @@ export function MissionScene() {
         const t = seg(p, 0.05, 0.75);
         return (
           <div className="wrap relative flex flex-1 flex-col justify-center gap-10 py-6">
-            <div>
-              <Kicker n="07">Our mission</Kicker>
-              <h2 id="mission-title" className="mt-6 max-w-5xl font-serif text-[clamp(1.9rem,4.4vw,3.8rem)] font-light leading-[1.12]">
+            <div className="pointer-events-none absolute inset-y-0 right-4 hidden w-[30%] lg:block" aria-hidden="true">
+              {missionStack.map((m, i) => {
+                const ph = photos[m.photo];
+                const k = seg(p, i * 0.12, 0.45 + i * 0.12);
+                return (
+                  <div
+                    key={m.photo}
+                    className={`absolute overflow-hidden rounded-[1.25rem] shadow-[0_40px_80px_-40px_rgba(11,27,43,0.6)] ${m.cls}`}
+                    style={{ transform: `translateY(${(1 - ease(k)) * m.speed - p * 40}px) rotate(${(i - 1) * 2 * (1 - k)}deg)`, opacity: k }}
+                  >
+                    <img
+                      src={photoSrc(ph, 520, 620)}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                      style={{ objectPosition: ph.pos ?? "50% 50%", filter: `saturate(${lerp(0.2, 1, t)})` }}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+            <div className="relative lg:max-w-[64%]">
+              <Kicker n={n}>Our mission</Kicker>
+              <h2 id="mission-title" className="mt-6 max-w-5xl font-serif text-[clamp(1.9rem,4vw,3.4rem)] font-light leading-[1.12]">
                 {words.map((w, i) => {
                   const on = clamp((t * words.length - i) * 0.9);
                   const last = i >= words.length - 6;
@@ -526,7 +655,7 @@ export function MissionScene() {
                 })}
               </h2>
             </div>
-            <dl className="grid grid-cols-2 gap-6 border-t border-rule pt-6 md:grid-cols-4" style={{ opacity: seg(p, 0.7, 0.85) }}>
+            <dl className="relative grid grid-cols-2 gap-6 border-t border-rule bg-paper pt-6 md:grid-cols-4 lg:max-w-[64%]" style={{ opacity: seg(p, 0.7, 0.85) }}>
               {[
                 ["2004", "Predictive modeling for self-funded plans since"],
                 ["12–18 mo", "Early warning on large claims"],

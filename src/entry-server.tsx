@@ -5,6 +5,7 @@ import { headFor, notFoundHead, routes } from "./routes";
 import { renderHead } from "./lib/seo";
 import { SITE } from "./data/site";
 import { faqGroups } from "./data/faqs";
+import { articles } from "./data/resources";
 
 export function render(url: string) {
   const html = renderToString(
@@ -15,4 +16,4 @@ export function render(url: string) {
   return { html, head: renderHead(url === "/404" ? notFoundHead : headFor(url)) };
 }
 
-export { routes, SITE, faqGroups };
+export { routes, SITE, faqGroups, articles };

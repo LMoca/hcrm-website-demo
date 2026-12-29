@@ -1,4 +1,5 @@
 // Renders every route to static HTML and writes the crawl files (sitemap_index + 4 sitemaps, robots, llms.txt).
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -6,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.join(root, "dist/client");
 const template = fs.readFileSync(path.join(out, "index.html"), "utf8");
-const { render, routes, SITE, faqGroups } = await import(
+const { render, routes, SITE, faqGroups, articles } = await import(
   pathToFileURL(path.join(root, "dist/server/entry-server.js")).href
 );
 
@@ -102,7 +103,7 @@ ${section("Company", (r) => r.section === "company")}
 ${section("Resources", (r) => r.section === "resource")}
 ## Optional
 
-- [Privacy policy](${abs("/privacy/")})
+- [Privacy policy](${abs("/privacy-policy/")})
 - [Terms of use](${abs("/terms-of-use/")})
 `,
 );
@@ -121,5 +122,65 @@ ${routes
 ${faqGroups.map((g) => `## ${g.title}\n\n${g.items.map((f) => `### ${f.q}\n\n${f.a}\n`).join("\n")}`).join("\n")}`,
 );
 
-// Trailing slashes, the /sitemap.xml redirect and the 404 page are handled by vercel.json.
-console.log(`Prerendered ${routes.length} routes + 404, sitemap_index + 4 sitemaps, robots, llms.txt, llms-full.txt`);
+// RSS feed. WordPress serves it at /feed/ (plus category and author feeds); vercel.json rewrites
+// those URLs to this file so existing feed subscribers keep working.
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const rfc822 = (d) => new Date(`${d}T12:00:00Z`).toUTCString();
+const posts = [...articles].sort((a, b) => b.date.localeCompare(a.date));
+write(
+  "feed.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+\t<title>HCRM</title>
+\t<atom:link href="${SITE.origin}/feed/" rel="self" type="application/rss+xml" />
+\t<link>${SITE.origin}/</link>
+\t<description>Enhance Your Health Plan with Predictive Analytics</description>
+\t<lastBuildDate>${rfc822(posts[0].date)}</lastBuildDate>
+\t<language>en-US</language>
+${posts
+  .map(
+    (a) => `\t<item>
+\t\t<title>${esc(a.title)}</title>
+\t\t<link>${abs(`/${a.slug}/`)}</link>
+\t\t<dc:creator>HCRM</dc:creator>
+\t\t<pubDate>${rfc822(a.date)}</pubDate>
+\t\t<category>Uncategorized</category>
+\t\t<guid isPermaLink="true">${abs(`/${a.slug}/`)}</guid>
+\t\t<description>${esc(a.summary)}</description>
+\t</item>`,
+  )
+  .join("\n")}
+</channel>
+</rss>
+`,
+);
+
+// Privacy guard: the Content-Security-Policy in vercel.json is what keeps trackers off the site.
+// Fail the build if any page carries a script that policy would not allow (a third-party tag, or an
+// inline script whose hash isn't listed), so nobody adds one by accident and ships a broken or leaky page.
+{
+  const vercel = JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8"));
+  const csp = vercel.headers.flatMap((h) => h.headers).find((h) => h.key === "Content-Security-Policy")?.value ?? "";
+  const scriptSrc = csp.split(";").map((d) => d.trim()).find((d) => d.startsWith("script-src")) ?? "";
+  if (!scriptSrc) throw new Error("vercel.json: Content-Security-Policy with script-src is missing");
+  const problems = new Set();
+  const htmlFiles = fs.readdirSync(out, { recursive: true }).filter((f) => String(f).endsWith(".html"));
+  for (const rel of htmlFiles) {
+    const html = fs.readFileSync(path.join(out, String(rel)), "utf8");
+    for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+      if (/type=["']application\/ld\+json["']/.test(attrs)) continue; // data, not code
+      const src = attrs.match(/\bsrc=["']([^"']+)/)?.[1];
+      if (src) {
+        if (/^(https?:)?\/\//.test(src)) problems.add(`external script ${src} (${rel})`);
+      } else if (body.trim()) {
+        const hash = crypto.createHash("sha256").update(body).digest("base64");
+        if (!scriptSrc.includes(`'sha256-${hash}'`)) problems.add(`inline script not in CSP, add 'sha256-${hash}' (${rel})`);
+      }
+    }
+  }
+  if (problems.size) throw new Error(`Privacy/CSP check failed:\n  ${[...problems].join("\n  ")}`);
+}
+
+// Trailing slashes, legacy WordPress URLs, the /sitemap.xml redirect and the 404 page are handled by vercel.json.
+console.log(`Prerendered ${routes.length} routes + 404, sitemap_index + 4 sitemaps, robots, llms.txt, llms-full.txt, feed.xml; CSP check passed`);

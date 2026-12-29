@@ -3,6 +3,8 @@ import { clamp, ease, lerp, seg } from "@/lib/progress";
 import { CTA_LABEL } from "@/data/site";
 import { Arrow } from "../Icons";
 import Pinned from "./Pinned";
+import { Avatar } from "../People";
+import type { PhotoKey } from "@/data/photos";
 
 // Hero: Health Risk Monitor is the picture. The dashboard rises out of its tilt as the visitor scrolls,
 // then its rising-risk members move from "Flagged" to "Claim avoided" and the results land.
@@ -15,12 +17,23 @@ const stages = [
   { label: "Claim avoided", cls: "bg-navy text-white" },
 ];
 
-const rows = [
-  { id: "0417", condition: "Diabetes", risk: "ER + inpatient", forecast: 41800, managed: 5310, max: 3 },
-  { id: "1182", condition: "Heart failure", risk: "Readmission", forecast: 28900, managed: 7400, max: 3 },
-  { id: "0093", condition: "Asthma", risk: "ER visits", forecast: 12400, managed: 0, max: 2 },
-  { id: "2290", condition: "Specialty Rx", risk: "Shock loss", forecast: 186000, managed: 0, max: 1 },
-  { id: "0655", condition: "COPD", risk: "Inpatient", forecast: 9700, managed: 0, max: 1 },
+const rows: { id: string; face: PhotoKey; condition: string; risk: string; forecast: number; managed: number; max: number }[] = [
+  { id: "0417", face: "member0417", condition: "Diabetes", risk: "ER + inpatient", forecast: 41800, managed: 5310, max: 3 },
+  { id: "1182", face: "memberGrey", condition: "Heart failure", risk: "Readmission", forecast: 28900, managed: 7400, max: 3 },
+  { id: "0093", face: "memberAmara", condition: "Asthma", risk: "ER visits", forecast: 12400, managed: 0, max: 2 },
+  { id: "2290", face: "memberRose", condition: "Specialty Rx", risk: "Shock loss", forecast: 186000, managed: 0, max: 1 },
+  { id: "0655", face: "memberBeard", condition: "COPD", risk: "Inpatient", forecast: 9700, managed: 0, max: 1 },
+];
+
+// Plan members around the headline. As the dashboard rises they drift outward and fade, and the same
+// faces reappear as rows in the dashboard: the forecast is about them.
+const crowd: { face: PhotoKey; x: string; y: string; size: number; dx: number; dy: number; ring: "risk" | "watch" | "safe"; tag?: string }[] = [
+  { face: "member0417", x: "5%", y: "14%", size: 84, dx: -140, dy: -40, ring: "risk", tag: "Rising risk" },
+  { face: "memberAmara", x: "9.5%", y: "50%", size: 60, dx: -180, dy: 30, ring: "watch" },
+  { face: "memberSam", x: "4%", y: "76%", size: 54, dx: -120, dy: 80, ring: "safe" },
+  { face: "memberRose", x: "88%", y: "10%", size: 70, dx: 150, dy: -50, ring: "watch" },
+  { face: "memberGrey", x: "85.5%", y: "42%", size: 84, dx: 170, dy: 10, ring: "risk", tag: "Readmission" },
+  { face: "memberJo", x: "91%", y: "74%", size: 56, dx: 120, dy: 80, ring: "safe" },
 ];
 
 const money = (v: number) => "$" + Math.round(v).toLocaleString("en-US");
@@ -48,6 +61,33 @@ function HeroFrame({ p, still }: { p: number; still: boolean }) {
         aria-hidden="true"
       />
 
+      {/* The people behind the forecast */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-[62%] xl:block" aria-hidden="true">
+        {crowd.map((c, i) => (
+          <div
+            key={c.face}
+            className="absolute"
+            style={{
+              left: c.x,
+              top: c.y,
+              opacity: still ? 1 : 1 - seg(p, 0.04 + i * 0.012, 0.22 + i * 0.012),
+              transform: `translate(${c.dx * copyOut}px, ${c.dy * copyOut}px) scale(${1 - copyOut * 0.35})`,
+            }}
+          >
+            <div className="rise" style={{ animationDelay: `${300 + i * 120}ms` }}>
+             <div className="float relative" style={{ animationDelay: `${i * -1.3}s` }}>
+              <Avatar name={c.face} size={c.size} ring={c.ring} className="shadow-[0_20px_40px_-18px_rgba(11,27,43,0.55)]" />
+              {c.tag && (
+                <span className="absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.12em] text-signal shadow-sm">
+                  {c.tag}
+                </span>
+              )}
+             </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
       {/* Headline */}
       <div
         className="wrap relative z-10 pt-6 text-center md:pt-10"
@@ -64,7 +104,7 @@ function HeroFrame({ p, still }: { p: number; still: boolean }) {
           <Link to="/contact/" className="btn-primary">
             {CTA_LABEL} <Arrow />
           </Link>
-          <a href="#problem" className="btn-ghost">
+          <a href="#what-hcrm-does" className="btn-ghost">
             Watch it work
           </a>
         </div>
@@ -158,7 +198,12 @@ function Dashboard({ t }: { t: number }) {
                     const val = done ? r.managed : r.forecast;
                     return (
                       <tr key={r.id} className={`border-t border-rule/70 transition-colors duration-500 ${done ? "bg-cyan-soft/50" : ""}`}>
-                        <td className="py-2 pl-1 pr-2 font-mono text-[12px]">#{r.id}</td>
+                        <td className="py-2 pl-1 pr-2 font-mono text-[12px]">
+                          <span className="flex items-center gap-2">
+                            <Avatar name={r.face} size={24} gray={done ? 0 : 0.85} className={s < 0 ? "opacity-60" : ""} />
+                            #{r.id}
+                          </span>
+                        </td>
                         <td className="hidden py-2 pr-2 sm:table-cell">
                           <span className="font-medium">{r.condition}</span>
                           <span className="ml-1.5 text-[11.5px] text-dim">{r.risk}</span>
@@ -233,10 +278,10 @@ function Dashboard({ t }: { t: number }) {
 
 /** Results that pop off the dashboard as members reach "Claim avoided". */
 function Callouts({ t }: { t: number }) {
-  const items = [
-    { at: 0.3, cls: "-left-4 top-[30%] lg:-left-16", k: "Member 0417", v: "Flagged 8 months early" },
-    { at: 0.62, cls: "-right-3 top-[52%] lg:-right-14", k: "Claim avoided", v: "$35,730 ER visit + stay", dark: true },
-    { at: 0.85, cls: "left-[8%] -bottom-6 lg:left-[22%]", k: "Stop-loss", v: "Carrier alerted to a $186K shock loss" },
+  const items: { at: number; cls: string; k: string; v: string; dark?: boolean; face?: PhotoKey; ring?: "risk" | "safe" }[] = [
+    { at: 0.3, cls: "-left-4 top-[30%] lg:-left-16", k: "Member 0417", v: "Flagged 8 months early", face: "member0417", ring: "risk" },
+    { at: 0.62, cls: "-right-3 top-[52%] lg:-right-14", k: "Care manager · claim avoided", v: "$35,730 ER visit + stay", dark: true, face: "careManager", ring: "safe" },
+    { at: 0.85, cls: "left-[8%] -bottom-6 lg:left-[22%]", k: "Stop-loss", v: "Carrier alerted to a $186K shock loss", face: "underwriter", ring: "safe" },
   ];
   return (
     <div className="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden="true">
@@ -245,11 +290,14 @@ function Callouts({ t }: { t: number }) {
         return (
           <div
             key={c.k}
-            className={`absolute rounded-xl px-4 py-3 shadow-[0_24px_50px_-20px_rgba(11,27,43,0.6)] ${c.dark ? "bg-navy-night text-white" : "bg-white text-ink"} ${c.cls}`}
+            className={`absolute flex items-center gap-3 rounded-2xl py-2.5 pl-2.5 pr-4 shadow-[0_24px_50px_-20px_rgba(11,27,43,0.6)] ${c.dark ? "bg-navy-night text-white" : "bg-white text-ink"} ${c.cls}`}
             style={{ opacity: on, transform: `translateY(${(1 - on) * 16}px) scale(${lerp(0.92, 1, on)})` }}
           >
-            <p className={`font-mono text-[10px] uppercase tracking-[0.14em] ${c.dark ? "text-cyan" : "text-cyan-deep"}`}>{c.k}</p>
-            <p className="mt-0.5 text-[14.5px] font-semibold">{c.v}</p>
+            {c.face && <Avatar name={c.face} size={42} ring={c.ring} />}
+            <div>
+              <p className={`font-mono text-[10px] uppercase tracking-[0.14em] ${c.dark ? "text-cyan" : "text-cyan-deep"}`}>{c.k}</p>
+              <p className="mt-0.5 text-[14.5px] font-semibold">{c.v}</p>
+            </div>
           </div>
         );
       })}

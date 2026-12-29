@@ -6,11 +6,24 @@ import { audienceGroups, audiencesInGroup } from "@/data/audiences";
 import Photo from "@/components/Photo";
 import { audiencePhoto } from "@/data/photos";
 import { ConnectivityDiagram } from "@/components/Connectivity";
+import { PeopleRow, type Person } from "@/components/People";
+
+const faces: Person[] = [
+  { face: "broker", role: "Benefits consultant", note: "“What will this client's renewal look like?”" },
+  { face: "admin", role: "Third-party administrator", note: "“Which large claims are coming?”", ring: "watch" },
+  { face: "hrLead", role: "Self-funded employer", note: "“What should we budget for next year?”" },
+  { face: "underwriter", role: "Stop-loss carrier", note: "“Who could exceed the specific?”", ring: "watch" },
+  { face: "physician", role: "Clinic & provider", note: "“Which patients should we see first?”", ring: "safe" },
+  { face: "careManager", role: "Population health team", note: "“Who's rising, and what's the gap?”", ring: "safe" },
+  { face: "coach", role: "Wellness vendor", note: "“Can we prove the program worked?”", ring: "safe" },
+  { face: "analyst", role: "Health plan analyst", note: "“Where is the catastrophic 5%?”" },
+];
 
 export default function WhoWeServe() {
   return (
-    <Layout cta={{ title: "Don't see yourself here? Let's talk anyway.", body: "If your organization carries, advises on, or manages healthcare risk, there's a good chance a 12-month forecast changes how you work. Tell us what you do." }}>
+    <Layout cta={{ title: "Don't see yourself here? Let's talk anyway.", body: "If your organization carries, advises on, or manages healthcare risk, there's a good chance a 12-month forecast changes how you work. Tell us what you do.", photo: "friends" }}>
       <PageHero
+        photo="population"
         crumbs={[{ name: "Who we serve", path: "/who-we-serve/" }]}
         labelH1
         eyebrow="Who we serve"
@@ -41,6 +54,13 @@ export default function WhoWeServe() {
           </div>
         </div>
       </section>
+
+      <PeopleRow
+        eyebrow="The people we work with"
+        title="Different seats at the table. The same forecast."
+        lede="Each of them opens Health Risk Monitor with a different question. Here's the one we hear most from each."
+        people={faces}
+      />
 
       <section className="wrap py-24">
         <PathFinder />

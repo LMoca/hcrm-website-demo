@@ -7,7 +7,19 @@ import { Arrow } from "@/components/Icons";
 import { solutions } from "@/data/solutions";
 import type { Faq } from "@/data/types";
 import { InfographicSection, RiskShare } from "@/components/infographics/Panels";
-import ClaimSpike from "@/components/infographics/ClaimSpike";
+import { LossScene } from "@/components/home/Scenes";
+import { PeopleBand, PeopleRow, type Person } from "@/components/People";
+
+const hrmUsers: Person[] = [
+  { face: "careManager", role: "Care manager", note: "12 rising-risk members to call today", ring: "safe" },
+  { face: "physician", role: "Clinician", note: "A patient's risk and gaps, before the visit", ring: "safe" },
+  { face: "hrLead", role: "Benefits manager", note: "Next year's claims budget, with confidence" },
+  { face: "broker", role: "Benefits consultant", note: "A renewal built on the forecast" },
+  { face: "underwriter", role: "Stop-loss underwriter", note: "Shock-loss alerts before renewal", ring: "watch" },
+  { face: "coach", role: "Wellness coach", note: "Which members the program should reach first" },
+  { face: "analyst", role: "Plan analyst", note: "Clean, normalized claims for every report" },
+  { face: "admin", role: "TPA administrator", note: "Large-claim alerts from daily feeds", ring: "watch" },
+];
 
 export const platformFaqs: Faq[] = [
   {
@@ -38,11 +50,13 @@ export default function Platform() {
     <Layout
       cta={{
         title: "Watch Health Risk Monitor run on real claims.",
-        body: "We'll walk through 24 months of real, de-identified claims and eligibility data in HRM, then you can try it free for one month on your own medical and pharmacy claims.",
+        body: "We'll walk through 24 months of real, de-identified claims and eligibility data in HRM, then you can try it free for one month on your own medical and pharmacy claims, under a business associate agreement (BAA).",
         secondary: { label: "How data gets to HCRM", to: "/data-normalization-and-validation/" },
+        photo: "bedside",
       }}
     >
       <PageHero
+        photo="analysts"
         crumbs={[{ name: "Platform", path: "/our-software/" }]}
         labelH1
         eyebrow="Our software · Health Risk Monitor (HRM)"
@@ -77,6 +91,19 @@ export default function Platform() {
         </div>
       </section>
 
+      <PeopleBand
+        photo="careVisit"
+        eyebrow="Forecasts go to people"
+        title="A forecast only matters when someone picks up the phone."
+        body="Each morning HRM hands care teams a ranked list: who to call, which gaps in care to close, and what it's worth if they do."
+        caption="Illustrative member and care team"
+        chips={[
+          { face: "member0417", label: "Flagged · Member 0417", value: "A1C overdue, refill gap", ring: "risk" },
+          { face: "careManager", label: "Care manager", value: "Call booked for Tuesday", ring: "safe" },
+          { face: "physician", label: "Primary care", value: "Care plan updated in the EMR", ring: "safe", dark: true },
+        ]}
+      />
+
       <section className="border-y border-rule bg-white">
         <div className="wrap grid items-center gap-14 py-24 lg:grid-cols-12">
           <div className="lg:col-span-5" data-reveal>
@@ -92,22 +119,8 @@ export default function Platform() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-navy-night text-white">
-        <div className="grain-light absolute inset-0" aria-hidden="true" />
-        <div className="wrap relative py-24">
-          <div className="max-w-3xl" data-reveal="left">
-            <p className="eyebrow !text-cyan">Why it matters</p>
-            <h2 className="h-section mt-3 !text-white">One member, two versions of the same year.</h2>
-            <p className="mt-5 text-[1.1rem] leading-relaxed text-white/70">
-              Without a forecast, the gaps in care go unnoticed until the claim arrives. With Health Risk Monitor, the same member is flagged months earlier and reached while the claim can still be prevented.
-            </p>
-          </div>
-          <div className="mx-auto mt-12 grid max-w-5xl gap-8">
-            <ClaimSpike variant="unmanaged" dark />
-            <ClaimSpike variant="managed" dark />
-          </div>
-        </div>
-      </section>
+      {/* One member, two versions of the same year: flagged early, claim avoided. */}
+      <LossScene />
 
       <InfographicSection
         eyebrow="Risk stratification"
@@ -154,7 +167,15 @@ export default function Platform() {
         </div>
       </section>
 
-      <section className="border-t border-rule bg-paper2">
+      <PeopleRow
+        eyebrow="Who uses HRM"
+        title="Everyone around the member, looking at the same forecast."
+        lede="One source of truth, and a different first question for every person who opens it."
+        people={hrmUsers}
+        tone="white"
+      />
+
+      <section className="border-b border-rule bg-paper2">
         <div className="wrap py-24">
           <SectionHead eyebrow="Solutions" title="Built on HRM." />
           <div className="mt-12 divide-y divide-rule border-y border-rule">

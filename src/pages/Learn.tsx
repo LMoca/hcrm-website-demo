@@ -5,12 +5,15 @@ import { Arrow } from "@/components/Icons";
 import { articleBySlug, articles, formatDate } from "@/data/resources";
 import { faqGroups } from "@/data/faqs";
 import { OutcomeTrend, Pipeline } from "@/components/infographics/Panels";
+import Photo, { Tag } from "@/components/Photo";
+import { PeopleBand } from "@/components/People";
 
 export function Resources() {
   const [feature, ...rest] = articles;
   return (
     <Layout cta={{ title: "Want the numbers for your own population?", body: "Every article here started with a client's data. Start a conversation and we'll show you what HRM finds in yours." }}>
       <PageHero
+        photo="analysts"
         crumbs={[{ name: "Resources", path: "/resources/" }]}
         labelH1
         eyebrow="Resources"
@@ -24,9 +27,11 @@ export function Resources() {
             <h2 className="mt-5 font-serif text-[2.2rem] leading-tight group-hover:text-navy">{feature.title}</h2>
             <p className="lede mt-4">{feature.summary}</p>
           </div>
-          <div className="flex flex-col justify-between md:col-span-4 md:items-end">
+          <div className="flex flex-col justify-between gap-6 md:col-span-4 md:items-end">
             <time dateTime={feature.date} className="font-mono text-[12px] uppercase tracking-[0.12em] text-dim">{formatDate(feature.date)}</time>
-            <span className="mt-6 font-serif text-[3.2rem] font-light leading-none text-navy">$825 → $450</span>
+            <Photo name="factory" ratio="16/10" sizes="(min-width: 768px) 30vw, 100vw" className="w-full">
+              <Tag label="Cost per member" value="$825 → $450" tone="dark" className="bottom-3 left-3" />
+            </Photo>
           </div>
         </Link>
 
@@ -65,6 +70,7 @@ export function ArticlePage({ slug }: { slug: string }) {
   return (
     <Layout cta={{ title: "See what HRM would find in your data.", query: `topic=${a.slug}`, secondary: { label: "More resources", to: "/resources/" } }}>
       <PageHero
+        photo={a.topic.toLowerCase().includes("case") ? "factory" : "review"}
         crumbs={[{ name: "Resources", path: "/resources/" }, { name: a.title, path: `/${a.slug}/` }]}
         eyebrow={a.topic}
         title={a.title}
@@ -150,6 +156,7 @@ export function Guide() {
   return (
     <Layout cta={{ title: "Ready to move from descriptive to predictive?", body: "Most plans already know what happened. HCRM shows you what's coming next, and who to call about it." }}>
       <PageHero
+        photo="conversation"
         crumbs={[{ name: "Resources", path: "/resources/" }, { name: "Understanding healthcare analytics", path: "/understanding-healthcare-analytics/" }]}
         eyebrow="Guide"
         title="Understanding healthcare analytics."
@@ -221,6 +228,19 @@ export function Guide() {
           </p>
         </div>
       </section>
+
+      <PeopleBand
+        photo="careVisit"
+        eyebrow="Prescriptive, in practice"
+        title="Analytics ends where a conversation with a member begins."
+        body="The last step of every analysis is a person: the care manager who calls, the member who gets the screening, the employee who stays healthy."
+        caption="Illustrative member and care team"
+        chips={[
+          { face: "memberGrey", label: "Predictive", value: "Hypertension, rising risk", ring: "risk" },
+          { face: "nurseBlue", label: "Prescriptive", value: "Medication review this week", ring: "safe" },
+          { face: "memberGrey", label: "Outcome", value: "Blood pressure under control", ring: "safe", dark: true },
+        ]}
+      />
     </Layout>
   );
 }
@@ -229,6 +249,7 @@ export function FaqPage() {
   return (
     <Layout cta={{ title: "Have a question we didn't answer?", body: "Ask us directly. A real person on the HCRM team will get back to you, usually the same business day." }}>
       <PageHero
+        photo="deskWork"
         crumbs={[{ name: "FAQ", path: "/faq/" }]}
         eyebrow="Frequently asked questions"
         title="Everything people ask about HCRM."

@@ -3,17 +3,25 @@ import { FaqList } from "@/components/Blocks";
 import StoryRail from "@/components/StoryRail";
 import MemberStory from "@/components/infographics/MemberStory";
 import Hero from "@/components/home/Hero";
-import { AudienceScene, ConnectScene, LossScene, MissionScene, ProofScene, RiskScene } from "@/components/home/Scenes";
+import { AudienceScene, ConnectScene } from "@/components/home/Scenes";
 import { allFaqs } from "@/data/faqs";
 
-export const homeFaqs = [allFaqs[0], allFaqs[3], allFaqs[5], allFaqs[7], allFaqs[11]];
+// Picked by question, not position, so adding an FAQ elsewhere can't change what home shows.
+const homeQuestions = [
+  "What is HCRM?",
+  "What is Health Risk Monitor (HRM)?",
+  "How is predictive analytics different from standard claims reporting?",
+  "What data does HCRM need, and who sends it?",
+  "Can we try HCRM before committing?",
+];
+export const homeFaqs = homeQuestions.map((q) => allFaqs.find((f) => f.q === q)!);
 
-// The home page is a run of pinned scroll scenes that tell HCRM's story with visuals first:
-// the product and its results (hero) → where plan risk hides → how HCRM connects the data → how it works →
-// the loss avoided → who it protects → proof → mission. Copy stays to a headline and a line per scene;
-// the long-form answers live in the FAQ for search and AI engines.
+// The home page answers three questions and stops: what HCRM is (the product, hero), what it does and how
+// (connect the data → forecast every member → act), and who it is for. Supporting stories live on the
+// page they belong to: the risk (/healthcare-predictive-analytics/), the avoided loss (/our-software/),
+// proof (/testimonials-and-impact/) and mission (/who-we-are/). Long-form answers sit in the FAQ.
 const homeCta = {
-  eyebrow: "08 · Your plan",
+  eyebrow: "04 · Your plan",
   title: "Every plan has a Member 0417. Find yours.",
   body: "We'll run 24 months of your de-identified claims in Health Risk Monitor. Then try it free for a month.",
   secondary: { label: "How HCRM works", to: "/our-software/" },
@@ -25,15 +33,11 @@ export default function Home() {
     <Layout cta={homeCta}>
       <StoryRail />
       <Hero />
-      <RiskScene />
-      <ConnectScene />
+      <ConnectScene n="01" id="what-hcrm-does" />
       <div data-chapter="How it works" data-tone="watch">
         <MemberStory />
       </div>
-      <LossScene />
-      <AudienceScene />
-      <ProofScene />
-      <MissionScene />
+      <AudienceScene n="03" />
       <div className="border-t border-rule bg-white">
         <FaqList faqs={homeFaqs} />
       </div>

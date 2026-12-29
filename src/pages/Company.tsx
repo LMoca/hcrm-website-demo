@@ -6,6 +6,20 @@ import Photo, { Tag } from "@/components/Photo";
 import { partners, team, testimonials } from "@/data/site";
 import { InfographicSection, OutcomeTrend, YearLine, type Milestone as YearMilestone } from "@/components/infographics/Panels";
 import { ConnectivityDiagram } from "@/components/Connectivity";
+import { PeopleBand, PeopleRow, type Person } from "@/components/People";
+import { MissionScene, ProofScene } from "@/components/home/Scenes";
+
+// Illustrative plan members: who "improving employee health" is about.
+const members: Person[] = [
+  { face: "memberSam", role: "Warehouse lead · 34", note: "Pre-diabetes, caught at a screening", ring: "safe" },
+  { face: "memberRose", role: "Teacher · 51", note: "Specialty Rx, on a lower-cost plan", ring: "safe" },
+  { face: "member0417", role: "Machinist · 58", note: "Diabetes, reached before the ER", ring: "safe" },
+  { face: "memberAmara", role: "Nurse · 29", note: "Asthma, no ER visits this year", ring: "safe" },
+  { face: "memberGrey", role: "Driver · 62", note: "Heart failure, no readmission", ring: "safe" },
+  { face: "memberJo", role: "Office manager · 41", note: "Joined the wellness program", ring: "watch" },
+  { face: "memberTom", role: "Electrician · 37", note: "Back pain, physical therapy instead of surgery", ring: "safe" },
+  { face: "memberMia", role: "Designer · 33", note: "Preventive screening, done", ring: "safe" },
+];
 
 const milestones: YearMilestone[] = [
   { year: "2004", title: "Predictive modeling for the self-funded market", body: "HCRM pioneers accurate predictive modeling for small and mid-size self-funded employers, once available only to large organizations." },
@@ -19,8 +33,9 @@ const milestones: YearMilestone[] = [
 
 export function About() {
   return (
-    <Layout cta={{ title: "Two decades of forecasts. Yours could be next.", secondary: { label: "Meet the team", to: "/our-team/" } }}>
+    <Layout cta={{ title: "Two decades of forecasts. Yours could be next.", secondary: { label: "Meet the team", to: "/our-team/" }, photo: "family" }}>
       <PageHero
+        photo="conversation"
         crumbs={[{ name: "About", path: "/who-we-are/" }]}
         labelH1
         eyebrow="Who we are"
@@ -58,6 +73,27 @@ export function About() {
         </div>
       </section>
 
+      <PeopleBand
+        photo="family"
+        eyebrow="Why we do this"
+        title="A claim avoided is money saved. It's also someone's better year."
+        body="Behind every forecast is a member with a family and a job. When the plan reaches them early, both sides win."
+        caption="Illustrative member"
+        chips={[
+          { face: "member0417", label: "Member 0417", value: "Flagged 8 months early", ring: "watch" },
+          { face: "careManager", label: "Care manager", value: "Three gaps in care closed", ring: "safe" },
+          { face: "hrLead", label: "Employer", value: "$35,730 claim avoided", ring: "safe", dark: true },
+        ]}
+      />
+
+      <PeopleRow
+        eyebrow="Who the forecast is for"
+        title="Health plans are people. These are the ones a forecast reaches in time."
+        lede="Illustrative members, of the kind HCRM clients reach every month."
+        people={members}
+        tone="white"
+      />
+
       <section className="border-b border-rule">
         <div className="wrap grid gap-14 py-24 lg:grid-cols-12">
           <div className="lg:col-span-4" data-reveal="left">
@@ -70,6 +106,8 @@ export function About() {
           </div>
         </div>
       </section>
+
+      <MissionScene />
 
       <section className="border-y border-rule bg-white">
         <div className="wrap grid gap-6 py-24 md:grid-cols-2">
@@ -118,8 +156,9 @@ const considerations: [string, string][] = [
 
 export function WhyHcrm() {
   return (
-    <Layout cta={{ title: "Put us through your vendor checklist.", body: "Bring your toughest questions about accuracy, security, integration and support. We'll answer them with your own data during a free one-month trial.", secondary: { label: "Read testimonials", to: "/testimonials-and-impact/" } }}>
+    <Layout cta={{ title: "Put us through your vendor checklist.", body: "Bring your toughest questions about accuracy, security, integration and support. We'll answer them with your own data during a free one-month trial.", secondary: { label: "Read testimonials", to: "/testimonials-and-impact/" }, photo: "careVisit" }}>
       <PageHero
+        photo="deskWork"
         crumbs={[{ name: "Why HCRM", path: "/why-choose-hcrm/" }]}
         labelH1
         eyebrow="Why choose HCRM"
@@ -147,6 +186,19 @@ export function WhyHcrm() {
           ))}
         </div>
       </section>
+
+      <PeopleBand
+        photo="workshop"
+        eyebrow="Training and support"
+        title="The part of HCRM clients praise most is the people."
+        body="Onboarding, custom reports and help reading the results, on-site or online, from people who answer the same day."
+        align="right"
+        chips={[
+          { face: "hrLead", label: "Your team", value: "Trained on-site or online", ring: "safe" },
+          { face: "analyst", label: "Custom reports", value: "Built around your questions", ring: "safe" },
+          { face: "member0417", label: "Your members", value: "Reached before the claim", ring: "safe", dark: true },
+        ]}
+      />
 
       <InfographicSection
         eyebrow="Ahead of rising costs"
@@ -195,8 +247,9 @@ export function WhyHcrm() {
 
 export function Team() {
   return (
-    <Layout cta={{ title: "Work with people who've run plans, TPAs and provider groups.", body: "Our team has operated on the same side of the table as you. Start a conversation, and you'll talk to someone who understands your business." }}>
+    <Layout cta={{ title: "Work with people who've run plans, TPAs and provider groups.", body: "Our team has operated on the same side of the table as you. Start a conversation, and you'll talk to someone who understands your business.", photo: "conversation" }}>
       <PageHero
+        photo="workshop"
         crumbs={[{ name: "About", path: "/who-we-are/" }, { name: "Team", path: "/our-team/" }]}
         labelH1
         eyebrow="Our team"
@@ -225,6 +278,7 @@ export function Team() {
         <p className="mt-12 max-w-3xl font-serif text-[1.5rem] font-light leading-snug" data-reveal>
           With an extensive team of software engineers, security specialists, statisticians, clinical analysts, client support and claims specialists, HCRM provides complete healthcare analytics to organizations of all sizes.
         </p>
+        {/* TODO [client]: add real headshots for the three leaders above; stock faces must never stand in for named people. */}
       </section>
     </Layout>
   );
@@ -232,8 +286,9 @@ export function Team() {
 
 export function Partners() {
   return (
-    <Layout cta={{ title: "Interested in partnering with HCRM?", body: "If your program, platform or service complements predictive modeling, let's explore what we could build for members together.", query: "topic=partnership" }}>
+    <Layout cta={{ title: "Interested in partnering with HCRM?", body: "If your program, platform or service complements predictive modeling, let's explore what we could build for members together.", query: "topic=partnership", photo: "handsIn" }}>
       <PageHero
+        photo="handshake"
         crumbs={[{ name: "About", path: "/who-we-are/" }, { name: "Partnerships", path: "/our-partnerships/" }]}
         labelH1
         eyebrow="Our partnerships"
@@ -283,8 +338,9 @@ export function Testimonials() {
   const [lead, ...rest] = testimonials;
   const tamela = testimonials.find((t) => t.long);
   return (
-    <Layout cta={{ title: "Become the next success story.", body: "Clients stay with HCRM for years, one for more than 17. Start a conversation and see why." }}>
+    <Layout cta={{ title: "Become the next success story.", body: "Clients stay with HCRM for years, one for more than 17. Start a conversation and see why.", photo: "friends" }}>
       <PageHero
+        photo="careTeam"
         crumbs={[{ name: "Testimonials", path: "/testimonials-and-impact/" }]}
         labelH1
         eyebrow="Testimonials & impact"
@@ -323,14 +379,8 @@ export function Testimonials() {
         <OutcomeTrend title="Reached members vs. predicted baseline" />
       </InfographicSection>
 
-      <section className="border-t border-rule bg-paper2">
-        <div className="wrap py-20">
-          <SectionHead eyebrow="Measurable impact" title="$825 → $450 per member, in two years." lede="An employer group that focused on its future catastrophic members, the top 5% by spend, nearly halved cost per member." />
-          <Link to="/predictive-analytics-and-cost-containment/" className="link-arrow mt-8">
-            Read the case study <Arrow />
-          </Link>
-        </div>
-      </section>
+      {/* Measurable impact: the $825 → $450 case study, as a scroll scene. */}
+      <ProofScene />
     </Layout>
   );
 }

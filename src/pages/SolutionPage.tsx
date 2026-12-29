@@ -7,12 +7,71 @@ import { audienceBySlug } from "@/data/audiences";
 import Photo from "@/components/Photo";
 import { solutionPhoto } from "@/data/photos";
 import { InfographicSection, ServiceInfographic } from "@/components/infographics/Panels";
+import { RiskScene } from "@/components/home/Scenes";
+import { PeopleBand, type BandChip } from "@/components/People";
+import type { PhotoKey } from "@/data/photos";
+
+// Who each solution is really for. Faces are illustrative; member numbers match the home-page story.
+const human: Record<string, { photo: PhotoKey; eyebrow: string; title: string; body: string; chips: BandChip[]; align?: "right" }> = {
+  "healthcare-predictive-analytics": {
+    photo: "family",
+    eyebrow: "Who the forecast is about",
+    title: "Twelve months of warning, for the people who need it most.",
+    body: "Every forecast is a member with a family, a job and a year ahead of them. Seeing it early gives everyone more options.",
+    chips: [
+      { face: "member0417", label: "Member 0417", value: "Forecast: $41,800 · ER risk", ring: "risk" },
+      { face: "careManager", label: "Care team", value: "Reached in February", ring: "safe" },
+      { face: "memberAmara", label: "Member 0093", value: "Asthma plan in place", ring: "safe", dark: true },
+    ],
+  },
+  "data-normalization-and-validation": {
+    photo: "deskWork",
+    eyebrow: "Clean data, checked",
+    title: "Behind 95%+ accuracy are people who check the codes.",
+    body: "Statisticians, clinical analysts and claims specialists validate every feed, so each member's record is right before anyone acts on it.",
+    align: "right",
+    chips: [
+      { face: "admin", label: "TPA feed", value: "Sent in their own layout", ring: "watch" },
+      { face: "analyst", label: "Validation", value: "Invalid codes mapped", ring: "safe" },
+      { face: "member0417", label: "Member 0417", value: "One clean record", ring: "safe", dark: true },
+    ],
+  },
+  "clinical-reporting-and-outcome-assessment": {
+    photo: "bedside",
+    eyebrow: "What an outcome looks like",
+    title: "Every outcome you report is a person who stayed well.",
+    body: "Participants tracked against the cost HRM predicted for them, so the result is in dollars and in people.",
+    chips: [
+      { face: "memberGrey", label: "Participant", value: "No readmission in 12 months", ring: "safe" },
+      { face: "physician", label: "Clinical lead", value: "Results vs. predicted baseline", ring: "safe", dark: true },
+    ],
+  },
+  "healthcare-management": {
+    photo: "holdingHands",
+    eyebrow: "From a flag to a phone call",
+    title: "From a flag, to a call, to a member doing better.",
+    body: "HRM assigns each flagged member, tracks the outreach and the care plan, and measures the outcome against baseline.",
+    chips: [
+      { face: "memberAna", label: "Member · week 1", value: "Flagged: Rx refill gap", ring: "risk" },
+      { face: "nurseBlue", label: "Nurse care manager", value: "Outreach completed", ring: "safe" },
+      { face: "memberAna", label: "Member · week 6", value: "Refills back on track", ring: "safe", dark: true },
+    ],
+  },
+  "stop-loss-reporting": {
+    photo: "factory",
+    eyebrow: "Behind a shock loss",
+    title: "Every large claim is a person who needs care, not just a reserve.",
+    body: "Seeing the claim early protects the plan, and it gives the care team time to find a better, lower-cost path for the member.",
+    align: "right",
+    chips: [
+      { face: "memberRose", label: "Member 2290", value: "Specialty Rx · $186K projected", ring: "risk" },
+      { face: "underwriter", label: "Stop-loss carrier", value: "Alerted before renewal", ring: "safe" },
+      { face: "careManager", label: "Care manager", value: "Lower-cost site of care found", ring: "safe", dark: true },
+    ],
+  },
+};
 
 const visual: Record<string, { title: string; body: string }> = {
-  "healthcare-predictive-analytics": {
-    title: "Who the money follows.",
-    body: "A small share of members drives most of the cost. HRM shows exactly which members, and which ones are about to join them, 12 months ahead.",
-  },
   "data-normalization-and-validation": {
     title: "From messy feeds to one clean dataset.",
     body: "Carrier, TPA, PBM, lab and EMR records arrive in different formats, some with invalid or home-grown codes. HRM validates and maps every one, so the forecast starts from the truth.",
@@ -40,6 +99,7 @@ export default function SolutionPage({ slug }: { slug: string }) {
         title: s.cta,
         query: `topic=${s.slug}`,
         secondary: { label: "Explore the platform", to: "/our-software/" },
+        photo: "careVisit",
       }}
     >
       <PageHero
@@ -50,9 +110,14 @@ export default function SolutionPage({ slug }: { slug: string }) {
         aside={<Photo name={solutionPhoto[s.slug]} ratio="5/4" eager sizes="(min-width: 1024px) 40vw, 100vw" className="ken" />}
       />
 
-      <InfographicSection eyebrow="See it in Health Risk Monitor" title={visual[s.slug].title} body={visual[s.slug].body}>
-        <ServiceInfographic slug={s.slug} />
-      </InfographicSection>
+      {/* Predictive analytics tells "who the money follows" with the full scroll scene that used to open the home page. */}
+      {s.slug === "healthcare-predictive-analytics" ? (
+        <RiskScene />
+      ) : (
+        <InfographicSection eyebrow="See it in Health Risk Monitor" title={visual[s.slug].title} body={visual[s.slug].body}>
+          <ServiceInfographic slug={s.slug} />
+        </InfographicSection>
+      )}
 
       <section className="wrap grid gap-16 py-24 lg:grid-cols-12">
         <div className="max-w-4xl lg:col-span-12">
@@ -87,6 +152,8 @@ export default function SolutionPage({ slug }: { slug: string }) {
           </div>
         </aside>
       </section>
+
+      {human[s.slug] && <PeopleBand {...human[s.slug]} caption="Illustrative people" />}
 
       <section className="border-y border-rule bg-white">
         <div className="wrap py-24">

@@ -379,18 +379,17 @@ export const routes: AppRoute[] = [
     },
   },
   {
-    path: "/privacy/",
+    path: "/privacy-policy/",
     element: <Legal kind="privacy" />,
-    // Placeholder until the client supplies a policy (hcrm.net has none), so it stays out of the index.
-    sitemap: false,
+    // Live at hcrm.net/privacy-policy/ (title "Privacy") but missing from its Yoast sitemap; listed here.
+    sitemap: "page",
     section: "other",
-    summary: "Privacy policy.",
+    summary: "HCRM's online privacy policy.",
     head: {
-      title: t("Privacy Policy"),
-      description: "How Health Cost & Risk Management, LLC collects, uses and protects information submitted through hcrm.net.",
-      path: "/privacy/",
-      noindex: true,
-      crumbs: [{ name: "Privacy policy", path: "/privacy/" }],
+      title: t("Privacy"),
+      description: "How Health Cost & Risk Management, LLC collects, uses, shares and protects personal data, and the rights you have over it.",
+      path: "/privacy-policy/",
+      crumbs: [{ name: "Privacy policy", path: "/privacy-policy/" }],
     },
   },
 ];

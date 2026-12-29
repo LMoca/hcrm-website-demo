@@ -5,6 +5,1193 @@
   "outputDirectory": "dist/client",
   "trailingSlash": true,
   "redirects": [
-    { "source": "/sitemap.xml", "destination": "/sitemap_index.xml", "permanent": true }
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap_index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/wp-sitemap.xml",
+      "destination": "/sitemap_index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/home{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about{/}?",
+      "destination": "/who-we-are/",
+      "permanent": true
+    },
+    {
+      "source": "/partners{/}?",
+      "destination": "/our-partnerships/",
+      "permanent": true
+    },
+    {
+      "source": "/clients{/}?",
+      "destination": "/testimonials-and-impact/",
+      "permanent": true
+    },
+    {
+      "source": "/terms-of-service{/}?",
+      "destination": "/terms-of-use/",
+      "permanent": true
+    },
+    {
+      "source": "/recent-news{/}?",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/documents{/}?",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/making-a-claim{/}?",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/styles{/}?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy{/}?",
+      "destination": "/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/employer-clinics{/}?",
+      "destination": "/employer-clinics-page/",
+      "permanent": true
+    },
+    {
+      "source": "/self-funded-employers{/}?",
+      "destination": "/self-funded-employers-2/",
+      "permanent": true
+    },
+    {
+      "source": "/health-insurance-consultants{/}?",
+      "destination": "/health-insurance-consultants-2/",
+      "permanent": true
+    },
+    {
+      "source": "/insurance-companies-with-fully-insured-plans{/}?",
+      "destination": "/insurance-companies-with-fully-insured-plans-2/",
+      "permanent": true
+    },
+    {
+      "source": "/stop-loss-carriers-and-captives{/}?",
+      "destination": "/stop-loss-carriers-and-captives-2/",
+      "permanent": true
+    },
+    {
+      "source": "/clinics-and-healthcare-providers{/}?",
+      "destination": "/clinics-and-healthcare-providers-2/",
+      "permanent": true
+    },
+    {
+      "source": "/health-plans{/}?",
+      "destination": "/health-plans-2/",
+      "permanent": true
+    },
+    {
+      "source": "/accountable-care-organizations{/}?",
+      "destination": "/accountable-care-organizations-2/",
+      "permanent": true
+    },
+    {
+      "source": "/population-health-management-teams{/}?",
+      "destination": "/population-health-management-teams-2/",
+      "permanent": true
+    },
+    {
+      "source": "/third-party-administrators{/}?",
+      "destination": "/third-party-administrators-2/",
+      "permanent": true
+    },
+    {
+      "source": "/author/teagen/page/:n{/}?",
+      "destination": "/author/teagen/",
+      "permanent": true
+    },
+    {
+      "source": "/category/uncategorized/page/:n{/}?",
+      "destination": "/category/uncategorized/",
+      "permanent": true
+    },
+    {
+      "source": "/:slug/page/:n{/}?",
+      "destination": "/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/:slug/feed{/}?",
+      "destination": "/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217946"
+        }
+      ],
+      "destination": "/predictive-analytics-and-cost-containment/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217992"
+        }
+      ],
+      "destination": "/identifying-members-needing-intervention-prior-to-projected-increase-in-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217999"
+        }
+      ],
+      "destination": "/hcrm-platform-to-include-covid-19-reporting/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "218004"
+        }
+      ],
+      "destination": "/impact-of-predictive-analytics/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "218010"
+        }
+      ],
+      "destination": "/announcing-hcrms-soc-2-certification/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "218016"
+        }
+      ],
+      "destination": "/hrm-continues-to-lead-the-industry-in-clinical-predictive-modeling-accuracy/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "218042"
+        }
+      ],
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "218042"
+        }
+      ],
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217915"
+        }
+      ],
+      "destination": "/terms-of-use/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217915"
+        }
+      ],
+      "destination": "/terms-of-use/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217417"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217417"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217285"
+        }
+      ],
+      "destination": "/health-management-mendors/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217285"
+        }
+      ],
+      "destination": "/health-management-mendors/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217145"
+        }
+      ],
+      "destination": "/population-health-management-teams-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217145"
+        }
+      ],
+      "destination": "/population-health-management-teams-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217142"
+        }
+      ],
+      "destination": "/accountable-care-organizations-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217142"
+        }
+      ],
+      "destination": "/accountable-care-organizations-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217139"
+        }
+      ],
+      "destination": "/third-party-administrators-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217139"
+        }
+      ],
+      "destination": "/third-party-administrators-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217136"
+        }
+      ],
+      "destination": "/insurance-companies-with-fully-insured-plans-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217136"
+        }
+      ],
+      "destination": "/insurance-companies-with-fully-insured-plans-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217133"
+        }
+      ],
+      "destination": "/employer-clinics-page/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217133"
+        }
+      ],
+      "destination": "/employer-clinics-page/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217129"
+        }
+      ],
+      "destination": "/clinics-and-healthcare-providers-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217129"
+        }
+      ],
+      "destination": "/clinics-and-healthcare-providers-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217126"
+        }
+      ],
+      "destination": "/health-plans-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217126"
+        }
+      ],
+      "destination": "/health-plans-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217123"
+        }
+      ],
+      "destination": "/health-management-vendors/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217123"
+        }
+      ],
+      "destination": "/health-management-vendors/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217120"
+        }
+      ],
+      "destination": "/stop-loss-carriers-and-captives-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217120"
+        }
+      ],
+      "destination": "/stop-loss-carriers-and-captives-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217117"
+        }
+      ],
+      "destination": "/health-insurance-consultants-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217117"
+        }
+      ],
+      "destination": "/health-insurance-consultants-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217112"
+        }
+      ],
+      "destination": "/self-funded-employers-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217112"
+        }
+      ],
+      "destination": "/self-funded-employers-2/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217087"
+        }
+      ],
+      "destination": "/testimonials-and-impact/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217087"
+        }
+      ],
+      "destination": "/testimonials-and-impact/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217076"
+        }
+      ],
+      "destination": "/understanding-healthcare-analytics/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217076"
+        }
+      ],
+      "destination": "/understanding-healthcare-analytics/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217066"
+        }
+      ],
+      "destination": "/who-we-serve/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217066"
+        }
+      ],
+      "destination": "/who-we-serve/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217061"
+        }
+      ],
+      "destination": "/stop-loss-reporting/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217061"
+        }
+      ],
+      "destination": "/stop-loss-reporting/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217057"
+        }
+      ],
+      "destination": "/healthcare-management/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217057"
+        }
+      ],
+      "destination": "/healthcare-management/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217051"
+        }
+      ],
+      "destination": "/clinical-reporting-and-outcome-assessment/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217051"
+        }
+      ],
+      "destination": "/clinical-reporting-and-outcome-assessment/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217046"
+        }
+      ],
+      "destination": "/data-normalization-and-validation/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217046"
+        }
+      ],
+      "destination": "/data-normalization-and-validation/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217035"
+        }
+      ],
+      "destination": "/our-partnerships/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217035"
+        }
+      ],
+      "destination": "/our-partnerships/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217027"
+        }
+      ],
+      "destination": "/our-team/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217027"
+        }
+      ],
+      "destination": "/our-team/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "217018"
+        }
+      ],
+      "destination": "/our-software/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "217018"
+        }
+      ],
+      "destination": "/our-software/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "216994"
+        }
+      ],
+      "destination": "/why-choose-hcrm/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "216994"
+        }
+      ],
+      "destination": "/why-choose-hcrm/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "216941"
+        }
+      ],
+      "destination": "/who-we-are/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "216941"
+        }
+      ],
+      "destination": "/who-we-are/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "93"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "93"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "89"
+        }
+      ],
+      "destination": "/terms-of-use/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "89"
+        }
+      ],
+      "destination": "/terms-of-use/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "84"
+        }
+      ],
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "84"
+        }
+      ],
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "79"
+        }
+      ],
+      "destination": "/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "79"
+        }
+      ],
+      "destination": "/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "74"
+        }
+      ],
+      "destination": "/our-partnerships/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "74"
+        }
+      ],
+      "destination": "/our-partnerships/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "70"
+        }
+      ],
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "70"
+        }
+      ],
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "52"
+        }
+      ],
+      "destination": "/healthcare-predictive-analytics/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "52"
+        }
+      ],
+      "destination": "/healthcare-predictive-analytics/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "45"
+        }
+      ],
+      "destination": "/testimonials-and-impact/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "45"
+        }
+      ],
+      "destination": "/testimonials-and-impact/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "38"
+        }
+      ],
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "38"
+        }
+      ],
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "34"
+        }
+      ],
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "34"
+        }
+      ],
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "30"
+        }
+      ],
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "30"
+        }
+      ],
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "15"
+        }
+      ],
+      "destination": "/who-we-are/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "15"
+        }
+      ],
+      "destination": "/who-we-are/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/feed{/}?",
+      "destination": "/feed.xml"
+    },
+    {
+      "source": "/category/uncategorized/feed{/}?",
+      "destination": "/feed.xml"
+    },
+    {
+      "source": "/author/teagen/feed{/}?",
+      "destination": "/feed.xml"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://api.hsforms.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        }
+      ]
+    },
+    {
+      "source": "/feed.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/rss+xml; charset=utf-8"
+        }
+      ]
+    }
   ]
 }

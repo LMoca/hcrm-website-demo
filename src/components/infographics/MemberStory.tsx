@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ease, lerp, mix, seg, useScrollProgress } from "@/lib/progress";
 import { Arrow } from "../Icons";
+import { FacePile } from "../People";
 
 // One illustrative population of 120 members, followed through HCRM's whole process as the visitor
 // scrolls: collect → normalize → predict → act → prove. Deterministic, so server and client agree.
@@ -177,7 +178,7 @@ export default function MemberStory() {
         <div className="wrap relative flex min-h-0 flex-1 flex-col gap-4 py-4 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-6">
           {/* Narrative */}
           <div className="order-2 lg:order-1 lg:col-span-4">
-            <p className="eyebrow hidden !text-cyan lg:block">03 · How it works</p>
+            <p className="eyebrow hidden !text-cyan lg:block">02 · How it works</p>
             <h2 id="story-title" className="mt-2 hidden font-serif text-[2.3rem] leading-tight !text-white lg:block">
               How HCRM prevents the claim, in five steps.
             </h2>
@@ -214,7 +215,15 @@ export default function MemberStory() {
             <div className="relative h-[44vh] rounded-[1.25rem] border border-white/10 bg-white/[0.03] lg:h-full lg:max-h-[78vh]">
               <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-[0.12em] md:px-5">
                 <span className="text-cyan">Health Risk Monitor · Stage {storySteps[stage].n}</span>
-                <span className="text-white/55">{hud}</span>
+                <span className="flex items-center gap-3 text-white/55">
+                  {stage >= 3 && (
+                    <span className="menu-in hidden items-center gap-2 text-cyan sm:flex">
+                      <FacePile names={["careManager", "nurseBlue", "physician"]} size={22} />
+                      Care team
+                    </span>
+                  )}
+                  {hud}
+                </span>
               </div>
               <svg viewBox={`0 0 ${W} ${H}`} className="block h-[calc(100%-38px)] w-full" role="img" aria-labelledby="story-svg-title">
                 <title id="story-svg-title">

@@ -23,12 +23,57 @@ export const photos = {
   laptop: p("1542744173-05336fcc7ad4", "An analyst working through data on a laptop"),
   city: p("1477959858617-67f85cf4f1df", "Aerial view of a dense city of buildings, like a portfolio of employer groups"),
   smile: p("1679679811837-c28b2586f533", "A tradesman in a hard hat smiling", "50% 35%"),
+
+  // People: moments of care and everyday life.
+  careVisit: p("1576765608535-5f04d1e3f289", "A nurse gives an older woman a vaccination during a visit", "45% 40%"),
+  bedside: p("1581056771107-24ca5f033842", "A physician checks in with an older patient at her bedside", "50% 35%"),
+  holdingHands: p("1584515933487-779824d29309", "A caregiver holds an older person's hand"),
+  family: p("1609220136736-443140cffec6", "A father carries his two young children outside their home", "50% 30%"),
+  population: p("1511895426328-dc8714191300", "A large group of people stand together on a beach at sunset", "50% 70%"),
+  friends: p("1529156069898-49953e39b3ac", "Friends sit arm in arm looking out over a city", "50% 40%"),
+  workforce: p("1541888946425-d81bb19240f5", "A crew of construction workers on a job site seen from above", "50% 70%"),
+  atHome: p("1581579438747-1dc8d17bbce4", "An older woman prepares dinner in her kitchen", "40% 40%"),
+  outdoors: p("1558898479-33c0057a5d12", "A young woman relaxes on the grass in a park", "50% 45%"),
+  handshake: p("1521791136064-7986c2920216", "Two business partners shake hands across a table"),
+  handsIn: p("1600880292089-90a7e086ee0c", "Colleagues join hands in the middle of a table"),
+  analysts: p("1531545514256-b1400bc00f31", "An analytics team gathers around a laptop to review results", "50% 40%"),
+  workshop: p("1552664730-d307ca884978", "A team plans together at a whiteboard of sticky notes", "50% 40%"),
+  conversation: p("1543269865-cbf427effbad", "Colleagues talk through a project at a table", "50% 40%"),
+  deskWork: p("1551836022-d5d88e9218df", "A client services specialist works at her laptop", "45% 40%"),
+
+  // Portraits: illustrative plan members and the people who serve them.
+  member0417: p("1472099645785-5658abf4ff4e", "A man in his late fifties with glasses, an illustrative plan member", "50% 30%"),
+  memberGrey: p("1614289371518-722f2615943d", "A grey-bearded man, an illustrative plan member", "50% 30%"),
+  memberBeard: p("1552058544-f2b08422138a", "A smiling bearded man, an illustrative plan member", "50% 30%"),
+  memberRose: p("1508214751196-bcfd4ca60f91", "A smiling woman outdoors, an illustrative plan member", "50% 30%"),
+  memberAmara: p("1531123897727-8f129e1688ce", "A young woman in a white collar, an illustrative plan member", "50% 30%"),
+  memberSam: p("1507003211169-0a1dd7228f2d", "A smiling man in a white T-shirt, an illustrative plan member", "50% 25%"),
+  memberJo: p("1546961329-78bef0414d7c", "A smiling woman in a denim jacket, an illustrative plan member", "50% 30%"),
+  memberLee: p("1607990281513-2c110a25bd8c", "A smiling man in a hoodie, an illustrative plan member", "50% 30%"),
+  memberAna: p("1567532939604-b6b5b0db2604", "A smiling woman in a black top, an illustrative plan member", "50% 30%"),
+  memberRaj: p("1547425260-76bcadfb4f2c", "A man with glasses and a beard, an illustrative plan member", "50% 30%"),
+  memberMia: p("1520813792240-56fc4a3765a7", "A smiling woman with bangs, an illustrative plan member", "50% 30%"),
+  memberTom: p("1531427186611-ecfd6d936c79", "A smiling man in a blue shirt, an illustrative plan member", "50% 25%"),
+  careManager: p("1594824476967-48c8b964273f", "A nurse care manager in teal scrubs", "50% 25%"),
+  nurseBlue: p("1622253692010-333f2da6031d", "A nurse in blue scrubs with a stethoscope", "50% 25%"),
+  physician: p("1612349317150-e413f6a5b16d", "A physician in a white coat with arms crossed", "50% 25%"),
+  doctorPark: p("1559839734-2b71ea197ec2", "A physician in a white coat outdoors", "50% 25%"),
+  hrLead: p("1573497019940-1c28c88b4f3e", "A smiling benefits manager in an office", "50% 25%"),
+  broker: p("1573496359142-b8d87734a5a2", "A benefits consultant in a grey blazer", "50% 20%"),
+  underwriter: p("1560250097-0b93528c311a", "An underwriter in a dark suit and glasses", "50% 20%"),
+  analyst: p("1568602471122-7832951cc4c5", "A data analyst with glasses and curly hair", "50% 25%"),
+  coach: p("1580489944761-15a19d654956", "A smiling wellness coach", "50% 25%"),
+  admin: p("1557862921-37829c790f19", "A plan administrator with arms crossed", "50% 25%"),
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;
 
 export const photoSrc = (ph: Photo, w: number, h?: number) =>
   `https://images.unsplash.com/photo-${ph.id}?auto=format&fit=crop&q=70&w=${w}${h ? `&h=${h}` : ""}`;
+
+/** A square crop centred on the face, for avatars and portrait chips. */
+export const faceSrc = (ph: Photo, size: number) =>
+  `https://images.unsplash.com/photo-${ph.id}?auto=format&fit=crop&crop=faces&q=72&w=${size}&h=${size}`;
 
 export const audiencePhoto: Record<string, PhotoKey> = {
   "health-insurance-consultants-2": "brokers",
@@ -52,9 +97,9 @@ export const groupPhoto: Record<string, PhotoKey> = {
 };
 
 export const solutionPhoto: Record<string, PhotoKey> = {
-  "healthcare-predictive-analytics": "dashboard",
+  "healthcare-predictive-analytics": "analysts",
   "data-normalization-and-validation": "pharmacist",
   "clinical-reporting-and-outcome-assessment": "careTeam",
-  "healthcare-management": "nurse",
-  "stop-loss-reporting": "city",
+  "healthcare-management": "careVisit",
+  "stop-loss-reporting": "workshop",
 };

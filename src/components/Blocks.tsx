@@ -7,7 +7,8 @@ import { audienceGroups, audiencesInGroup } from "@/data/audiences";
 import { Arrow, Bars, Plus } from "./Icons";
 import Photo from "./Photo";
 import { seg, useScrollProgress } from "@/lib/progress";
-import { groupPhoto } from "@/data/photos";
+import { groupPhoto, type PhotoKey } from "@/data/photos";
+import Scene from "./Scene";
 
 export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
@@ -39,8 +40,11 @@ export function PageHero({
   children,
   aside,
   labelH1,
+  photo,
 }: {
   crumbs: Crumb[];
+  /** A people photo melting in from the right behind the hero (desktop only; the copy carries the meaning). */
+  photo?: PhotoKey;
   /** Render the eyebrow as the H1 (matching the page name hcrm.net uses as its H1) and the title as display text. */
   labelH1?: boolean;
   eyebrow?: string;
@@ -52,6 +56,7 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden border-b border-rule" data-scroll>
       <div className="grain absolute inset-0 opacity-60" aria-hidden="true" />
+      {photo && <Scene photo={photo} eager boxClass="hidden lg:block lg:inset-y-0 lg:left-[46%] lg:right-0" />}
       <HeroTrace />
       <div className="wrap relative pb-14 pt-10 md:pb-20 md:pt-14">
         <Breadcrumbs crumbs={crumbs} />

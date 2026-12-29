@@ -282,3 +282,15 @@ details[open] .faq-plus {
   .scene-scan, .scene-ping { animation: none; }
   .scene-scan { display: none; }
 }
+
+/* People (components/People.tsx). --k runs 1 → 0 as a band scrolls up into place. */
+.band { --k: max(0, 1 - var(--p, 1) * 2.2); }
+.band-frame { clip-path: inset(0 calc(var(--k) * 4vw) round calc(0.5rem + var(--k) * 1.5rem)); }
+.band-zoom { transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * -6%), 0) scale(calc(1.06 + var(--k) * 0.16)); will-change: transform; }
+.band-copy { opacity: min(1, calc(1.4 - var(--k) * 2.4)); transform: translate3d(0, calc(var(--k) * 48px), 0); }
+.drift-l { transform: translate3d(calc((var(--p, 0.5) - 0.5) * -26vw), 0, 0); will-change: transform; }
+.drift-r { transform: translate3d(calc((var(--p, 0.5) - 0.5) * 26vw - 10vw), 0, 0); will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .band-frame { clip-path: none; }
+  .band-zoom, .band-copy, .drift-l, .drift-r { transform: none; opacity: 1; }
+}

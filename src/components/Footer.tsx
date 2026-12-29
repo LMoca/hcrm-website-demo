@@ -48,7 +48,7 @@ export default function Footer() {
         <div className="wrap flex flex-col gap-3 py-6 text-[13px] sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {SITE.legalName}. SOC 2 Type 2 certified. Data stored in the U.S.</p>
           <div className="flex gap-5">
-            <Link to="/privacy/" className="hover:text-white">Privacy</Link>
+            <Link to="/privacy-policy/" className="hover:text-white">Privacy</Link>
             <Link to="/terms-of-use/" className="hover:text-white">Terms of use</Link>
             <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white">LinkedIn</a>
           </div>

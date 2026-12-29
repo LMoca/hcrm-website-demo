@@ -1,11 +1,13 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { PageHero } from "@/components/Blocks";
+import Photo, { Tag } from "@/components/Photo";
 import { Arrow, Check } from "@/components/Icons";
 import { SITE } from "@/data/site";
 import { audienceGroups, audiencesInGroup } from "@/data/audiences";
 import { leadsConfigured, submitLead } from "@/lib/leads";
+import { findPhi } from "@/lib/phi";
 
 const topics = [
   { v: "conversation", l: "Start a conversation about HRM" },
@@ -20,6 +22,8 @@ export default function Contact() {
   const [orgType, setOrgType] = useState("");
   const [topic, setTopic] = useState("conversation");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  // What the PHI guard found in the message, if anything; the form won't send until it's removed.
+  const [phi, setPhi] = useState<string[]>([]);
 
   // Prefill from CTA links (?type=health-plans-2, ?topic=partnership). Runs after hydration.
   useEffect(() => {
@@ -33,6 +37,13 @@ export default function Contact() {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const get = (k: string) => String(f.get(k) ?? "").trim();
+    // The site and its CRM aren't set up to hold PHI: stop messages that look like they carry it.
+    const found = findPhi([get("message"), get("company")].join(" "));
+    setPhi(found);
+    if (found.length) {
+      document.getElementById("message")?.focus();
+      return;
+    }
     setState("sending");
     try {
       await submitLead({
@@ -60,6 +71,7 @@ export default function Contact() {
       }}
     >
       <PageHero
+        photo="conversation"
         crumbs={[{ name: "Contact", path: "/contact/" }]}
         labelH1
         eyebrow="Contact"
@@ -132,8 +144,35 @@ export default function Contact() {
               </div>
               <div>
                 <label htmlFor="message" className="label">What's on your mind? <span className="font-normal text-dim">(optional)</span></label>
-                <textarea id="message" name="message" rows={4} className="field" placeholder="Population size, current vendors, renewal date, the problem you're trying to solve…" />
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={4}
+                  className="field"
+                  placeholder="Population size, current vendors, renewal date, the problem you're trying to solve…"
+                  aria-describedby="phi-note"
+                  aria-invalid={phi.length > 0 || undefined}
+                  onChange={(e) => phi.length && setPhi(findPhi(e.target.value))}
+                />
+                <p id="phi-note" className="mt-2 text-[13px] text-dim">
+                  Please don't include patient or member health information (PHI), such as names with conditions, birth dates or member IDs. Plan-level details are fine.
+                </p>
+                {phi.length > 0 && (
+                  <p role="alert" className="mt-2 rounded-xl bg-signal-soft px-4 py-3 text-[14px] text-signal">
+                    Your message looks like it includes {phi.join(", ")}. Please remove it before sending. We'll collect member data only through a secure channel, under a business associate agreement (BAA).
+                  </p>
+                )}
               </div>
+              <label className="flex items-start gap-3 text-[14px] text-ink2">
+                <input type="checkbox" name="privacy_ack" required className="mt-1 h-4 w-4 shrink-0 accent-navy" />
+                <span>
+                  I've read the{" "}
+                  <Link to="/privacy-policy/" className="font-semibold text-navy underline">
+                    Privacy Policy
+                  </Link>{" "}
+                  and haven't included any patient or member health information.
+                </span>
+              </label>
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <p id="form-note" className="text-[13px] text-dim">
                   We'll only use this to respond to you. {leadsConfigured ? "" : "(Demo mode: no data is sent.)"}
@@ -152,13 +191,18 @@ export default function Contact() {
         </div>
 
         <aside className="space-y-5 lg:col-span-5">
+          <div data-reveal="clip">
+            <Photo name="deskWork" ratio="16/10" sizes="(min-width: 1024px) 38vw, 100vw">
+              <Tag label="A person, not a queue" value="Reply within one business day" tone="dark" className="float bottom-4 left-4" />
+            </Photo>
+          </div>
           <div className="card p-8">
             <p className="eyebrow">What happens next</p>
             <ol className="mt-5 space-y-5">
               {[
                 ["A short call", "We learn your organization, population and goals."],
                 ["A walkthrough", "Health Risk Monitor running on 24 months of real, de-identified claims."],
-                ["A free month", "HCRM collects your claims and shows your own 12-month forecast."],
+                ["A free month", "We sign a business associate agreement (BAA), then collect your claims securely and show your own 12-month forecast."],
               ].map(([t, d], i) => (
                 <li key={t} className="flex gap-4">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy font-mono text-[13px] text-white">{i + 1}</span>

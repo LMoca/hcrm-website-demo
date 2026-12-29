@@ -53,6 +53,10 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
         a: "HCRM is SOC 2 Type 2 certified, independently audited since 2018 by AARC 360, which also performs penetration testing. All data is stored in the United States, and organizations can choose an on-site installation to keep data in-house.",
       },
       {
+        q: "Does HCRM sign a business associate agreement (BAA)?",
+        a: "Yes. Under HIPAA, HCRM works with health plan data as a business associate. It signs a business associate agreement (BAA) with clients, and with third parties where the law requires, before it receives any protected health information (PHI). The walkthrough uses de-identified data, so no PHI changes hands to see it. HCRM's website and contact form are not set up to receive PHI, so please leave member or patient information out of messages.",
+      },
+      {
         q: "Can HRM run inside our own data center?",
         a: "Yes. HRM is available as SaaS, with HCRM processing data and users accessing reports through a secure link, or installed in a client's data center on client hardware, with HCRM providing installation, IT training and ongoing support.",
       },
@@ -67,7 +71,7 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
     items: [
       {
         q: "Can we try HCRM before committing?",
-        a: "Yes. HCRM runs an online walkthrough using 24 months of real, de-identified claims and eligibility data in the Health Risk Monitor interface. Afterward, organizations can try the solution free for one month on their own medical and pharmacy claims.",
+        a: "Yes. HCRM runs an online walkthrough using 24 months of real, de-identified claims and eligibility data in the Health Risk Monitor interface. Afterward, organizations can try the solution free for one month on their own medical and pharmacy claims, after signing a business associate agreement (BAA) with HCRM.",
       },
       {
         q: "How much does HCRM cost?",

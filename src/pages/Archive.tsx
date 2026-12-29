@@ -12,7 +12,7 @@ import { Pipeline, serviceSteps } from "@/components/infographics/Panels";
 export function Archive({ title, path, crumb }: { title: string; path: string; crumb: string }) {
   return (
     <Layout cta={{ title: "Want the numbers for your own population?", secondary: { label: "All resources", to: "/resources/" } }}>
-      <PageHero crumbs={[{ name: "Resources", path: "/resources/" }, { name: crumb, path }]} eyebrow="Archive" title={title} />
+      <PageHero photo="review" crumbs={[{ name: "Resources", path: "/resources/" }, { name: crumb, path }]} eyebrow="Archive" title={title} />
       <section className="wrap py-16">
         <ul className="divide-y divide-rule border-y border-rule">
           {articles.map((a) => (
@@ -40,6 +40,7 @@ export function Services() {
   return (
     <Layout cta={{ title: "Not sure which service fits? Start with the forecast.", secondary: { label: "Our software", to: "/our-software/" } }}>
       <PageHero
+        photo="workshop"
         crumbs={[{ name: "Services", path: "/services/" }]}
         labelH1
         eyebrow="Services"
