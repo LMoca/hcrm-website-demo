@@ -4,7 +4,7 @@ import { Answer, Checklist, FaqList, PageHero, SectionHead, Timeline } from "@/c
 import { Arrow } from "@/components/Icons";
 import { audienceBySlug, audienceGroups, audiencesInGroup } from "@/data/audiences";
 import { solutionBySlug } from "@/data/solutions";
-import Photo, { Backdrop, Tag } from "@/components/Photo";
+import { Backdrop } from "@/components/Photo";
 import { audiencePhoto } from "@/data/photos";
 import { InfographicSection, ServiceInfographic } from "@/components/infographics/Panels";
 import { PeopleBand, type BandChip } from "@/components/People";
@@ -96,11 +96,8 @@ export default function AudiencePage({ slug }: { slug: string }) {
         eyebrow={`For ${group.label.toLowerCase()}`}
         title={a.name}
         lede={a.lede}
-        aside={
-          <Photo name={audiencePhoto[a.slug]} ratio="5/4" eager sizes="(min-width: 1024px) 40vw, 100vw" className="ken">
-            <Tag label="By month 18" value={a.horizon[a.horizon.length - 1].title} tone="dark" className="float bottom-5 left-5" />
-          </Photo>
-        }
+        photo={audiencePhoto[a.slug]}
+        readout={{ label: "By month 18", value: a.horizon[a.horizon.length - 1].title }}
       />
 
       {/* What it means */}

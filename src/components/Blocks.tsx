@@ -40,8 +40,11 @@ export function PageHero({
   aside,
   labelH1,
   photo,
+  readout,
 }: {
   crumbs: Crumb[];
+  /** The first readout on the photo (default: "Health Risk Monitor · Every member, next 12 months"). */
+  readout?: { label: string; value: string };
   /**
    * A photo of people beside the copy (large screens): its own framed column, never behind the text, so neither
    * covers the other. With a photo, `aside` (e.g. a short-answer card) sits under the lede instead of beside it.
@@ -78,7 +81,7 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden border-b border-rule" data-scroll>
       <div className="grain absolute inset-0 opacity-60" aria-hidden="true" />
-      {photo ? <HeroLens name={photo} /> : <HeroTrace />}
+      {photo ? <HeroLens name={photo} readout={readout} /> : <HeroTrace />}
       <div className="wrap relative pb-14 pt-10 md:pb-20 md:pt-14">
         <Breadcrumbs crumbs={crumbs} />
         {photo ? (
@@ -100,63 +103,63 @@ export function PageHero({
   );
 }
 
-// Where the hero's photo starts on large screens: two thirds across the page's content column (.wrap: 78rem wide,
-// 2.5rem padding), so the copy column (7 of 12) always has clear paper beside it, at any window width.
-const LENS_LEFT = "calc(max(0px, (100% - 78rem) / 2) + 2.5rem + (min(100%, 78rem) - 5rem) * 0.655)";
-// The lens: the photo's left edge is half an ellipse, the full height of the hero
-const LENS_RADIUS = "13rem 0 0 13rem / 50% 0 0 50%";
+// Where the hero's photo starts on large screens, measured on the page's content column (.wrap: 78rem wide, 2.5rem
+// padding): it begins under the copy column (7 of 12) but is fully transparent there, and only becomes the photo
+// past the copy, so the two share one surface and neither covers the other.
+const LENS_LEFT = "calc(max(0px, (100% - 78rem) / 2) + 2.5rem + (min(100%, 78rem) - 5rem) * 0.5)";
 
 /**
- * The hero's photo on large screens: people, seen through a "lens" that runs from the copy's side to the edge of
- * the window and the full height of the hero. Thin signal rings echo its curve on the paper side, one carrying a
- * pulse; HRM-style readouts float on the photo; a scan line passes over it. Nothing is laid over the copy and the
- * copy never covers the photo. Decorative: the copy carries the meaning, so it's hidden from screen readers.
+ * The hero's photo on large screens: people, set into the hero itself. It runs to the window's edge and the full
+ * height of the hero, and melts into the paper on the copy's side and along its foot, so the copy and the photo
+ * read as one scene. Signal rings sweep across the seam, one carrying a pulse; HRM-style readouts float on the
+ * photo; a scan line passes over it. Decorative: the copy carries the meaning, so it's hidden from screen readers.
  */
-function HeroLens({ name }: { name: PhotoKey }) {
+function HeroLens({ name, readout }: { name: PhotoKey; readout?: { label: string; value: string } }) {
   const ph = photos[name];
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden lg:block" style={{ left: LENS_LEFT }}>
-      {[42, 28, 14].map((off, i) => (
-        <div
-          key={off}
-          className="rise absolute inset-y-0 right-0 border-l"
-          style={{
-            left: -off,
-            borderRadius: LENS_RADIUS,
-            borderColor: i === 2 ? "rgb(43 166 222 / 0.55)" : `rgb(11 27 43 / ${0.08 + i * 0.05})`,
-            animationDelay: `${320 + i * 110}ms`,
-          }}
-        />
-      ))}
-      {/* the pulse, on the outer ring where the lens comes closest to the copy */}
-      <span className="rise absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: -42, animationDelay: "700ms" }}>
-        <span className="pulse absolute inset-0 rounded-full bg-cyan/40" />
-        <span className="relative block h-2.5 w-2.5 rounded-full bg-cyan ring-4 ring-paper" />
-      </span>
-
-      <figure className="ken absolute inset-0 overflow-hidden bg-paper2" style={{ borderRadius: LENS_RADIUS }}>
+      <div className="hero-melt ken absolute inset-0 overflow-hidden">
         <img
-          src={photoSrc(ph, 1200, 1000)}
-          srcSet={[700, 1000, 1400, 1800].map((w) => `${photoSrc(ph, w, Math.round(w * 0.84))} ${w}w`).join(", ")}
-          sizes="45vw"
+          src={photoSrc(ph, 1400, 1000)}
+          srcSet={[800, 1200, 1600, 2000].map((w) => `${photoSrc(ph, w, Math.round(w * 0.72))} ${w}w`).join(", ")}
+          sizes="55vw"
           alt=""
           loading="eager"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover saturate-[0.92]"
+          className="absolute inset-0 h-full w-full object-cover saturate-[0.9]"
           style={{ objectPosition: ph.pos ?? "50% 40%" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-tr from-navy-night/45 via-navy-night/5 to-transparent" />
+        {/* the paper's warmth over the photo, so it sits in the page rather than on it */}
+        <div className="absolute inset-0 bg-paper/10 mix-blend-multiply" />
+        <div className="absolute inset-0 bg-gradient-to-tr from-navy-night/30 via-transparent to-transparent" />
         <div className="scene-scan absolute inset-x-0 h-24 bg-gradient-to-b from-transparent via-cyan/15 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-cyan/0 via-cyan to-navy" />
-      </figure>
+      </div>
 
-      <Readout className="right-[9%] top-[13%]" drift="-2s" label="Health Risk Monitor" value="Every member, next 12 months">
+      {/* signal rings sweeping across the seam between copy and photo */}
+      <svg className="absolute inset-y-0 left-[12%] h-full w-[44%] overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {[0, 1, 2].map((i) => (
+          <path
+            key={i}
+            d={`M ${70 - i * 9} 0 C ${12 - i * 9} 26, ${12 - i * 9} 74, ${70 - i * 9} 100`}
+            vectorEffect="non-scaling-stroke"
+            className={`draw fill-none ${i === 2 ? "stroke-cyan/70" : i === 1 ? "stroke-navy/20" : "stroke-navy/10"}`}
+            strokeWidth={1}
+            style={{ ["--len" as string]: 140, animationDelay: `${300 + i * 140}ms` }}
+          />
+        ))}
+      </svg>
+      <span className="rise absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: "calc(12% + 44% * 0.085)", animationDelay: "800ms" }}>
+        <span className="pulse absolute inset-0 rounded-full bg-cyan/50" />
+        <span className="relative block h-2.5 w-2.5 rounded-full bg-cyan ring-4 ring-paper" />
+      </span>
+
+      <Readout className="right-[8%] top-[14%]" drift="-2s" label={readout?.label ?? "Health Risk Monitor"} value={readout?.value ?? "Every member, next 12 months"}>
         <svg viewBox="0 0 88 22" className="mt-2 h-[22px] w-[88px]">
           <polyline points="2,18 14,16 26,17 38,13 50,14 62,9 74,7 86,3" className="draw fill-none stroke-cyan" strokeWidth={2} strokeLinecap="round" style={{ ["--len" as string]: 100 }} />
           <circle cx="86" cy="3" r="2.6" className="fill-cyan" />
         </svg>
       </Readout>
-      <Readout className="bottom-[12%] left-[30%]" dark label="Security" value="SOC 2 Type 2 certified" />
+      <Readout className="bottom-[16%] right-[30%]" dark label="Security" value="SOC 2 Type 2 certified" />
     </div>
   );
 }
@@ -180,23 +183,22 @@ function Readout({ label, value, dark, className = "", drift = "0s", children }:
   );
 }
 
-/** Below large screens: the same photo as a wide band under the copy, its lower-left corner rounded into the lens. */
+/** Below large screens: the same photo as a wide band under the copy, melting into the paper at its top and edges. */
 function HeroLensSmall({ name }: { name: PhotoKey }) {
   const ph = photos[name];
   return (
-    <figure aria-hidden="true" className="ken relative mt-10 h-56 overflow-hidden rounded-[1.4rem] rounded-bl-[7rem] bg-paper2 sm:h-72 lg:hidden">
+    <figure aria-hidden="true" className="hero-melt-sm ken relative -mx-4 mt-8 h-64 overflow-hidden sm:-mx-6 sm:h-80 lg:hidden">
       <img
-        src={photoSrc(ph, 1000, 560)}
-        srcSet={[600, 1000, 1400].map((w) => `${photoSrc(ph, w, Math.round(w * 0.56))} ${w}w`).join(", ")}
+        src={photoSrc(ph, 1000, 600)}
+        srcSet={[600, 1000, 1400].map((w) => `${photoSrc(ph, w, Math.round(w * 0.6))} ${w}w`).join(", ")}
         sizes="100vw"
         alt=""
         loading="lazy"
         decoding="async"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover saturate-[0.9]"
         style={{ objectPosition: ph.pos ?? "50% 40%" }}
       />
-      <div className="absolute inset-0 bg-gradient-to-tr from-navy-night/40 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-cyan/0 via-cyan to-navy" />
+      <div className="absolute inset-0 bg-paper/10 mix-blend-multiply" />
     </figure>
   );
 }

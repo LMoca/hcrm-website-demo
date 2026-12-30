@@ -272,6 +272,19 @@ details[open] .faq-plus {
   html { scroll-behavior: auto; }
 }
 
+/* The inner-page hero's photo (components/Blocks.tsx, HeroLens): clear of the copy's side, it fades in from the
+   paper and fades out along the foot, so photo and copy are one surface. */
+.hero-melt {
+  -webkit-mask-image: linear-gradient(to right, transparent 8%, rgb(0 0 0 / 0.55) 25%, #000 42%), linear-gradient(to top, transparent, #000 22%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 8%, rgb(0 0 0 / 0.55) 25%, #000 42%), linear-gradient(to top, transparent, #000 22%);
+  mask-composite: intersect;
+}
+.hero-melt-sm {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 80%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 80%, transparent);
+}
+
 /* Scene backdrops (components/Scene.tsx): the photo melts into the section on the copy's side. */
 .scene-right { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%); mask-image: linear-gradient(to bottom, transparent, #000 40%); }
 .scene-top { -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent); mask-image: linear-gradient(to bottom, #000 25%, transparent); }

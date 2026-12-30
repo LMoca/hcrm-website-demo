@@ -4,7 +4,7 @@ import { Answer, Checklist, FaqList, PageHero } from "@/components/Blocks";
 import { Arrow } from "@/components/Icons";
 import { solutionBySlug, solutions } from "@/data/solutions";
 import { audienceBySlug } from "@/data/audiences";
-import Photo, { Backdrop } from "@/components/Photo";
+import { Backdrop } from "@/components/Photo";
 import { solutionPhoto } from "@/data/photos";
 import { InfographicSection, ServiceInfographic } from "@/components/infographics/Panels";
 import { RiskScene } from "@/components/home/Scenes";
@@ -117,7 +117,7 @@ export default function SolutionPage({ slug }: { slug: string }) {
         eyebrow={`Solution · ${s.kicker}`}
         title={s.name}
         lede={s.lede}
-        aside={<Photo name={solutionPhoto[s.slug]} ratio="5/4" eager sizes="(min-width: 1024px) 40vw, 100vw" className="ken" />}
+        photo={solutionPhoto[s.slug]}
       />
 
       {/* Predictive analytics tells "who the money follows" with the full scroll scene that used to open the home page. */}
