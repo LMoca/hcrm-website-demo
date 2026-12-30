@@ -13,7 +13,6 @@ import { execSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import { build } from "esbuild";
-import { resolveSeedAssets } from "./lib/seed-assets.mjs";
 
 if (process.env.CMS_PREVIEW === "off") {
   console.log("cms-preview: CMS_PREVIEW=off, skipping");
@@ -22,6 +21,8 @@ if (process.env.CMS_PREVIEW === "off") {
 const BASE = "/cms-preview";
 const OUT = `dist/client${BASE}`;
 if (!fs.existsSync("studio/node_modules")) execSync("npm ci --prefix studio --no-audit --no-fund", { stdio: "inherit" });
+// loaded only now: it uses the Studio's packages, which the line above installs (a clean build, e.g. on Vercel, has none)
+const { resolveSeedAssets } = await import("./lib/seed-assets.mjs");
 
 // the seed: today's website content, in Sanity's shape (the same file `npm run studio:demo` starts from)
 execSync("node scripts/sanity-ndjson.mjs", { stdio: "inherit" });
