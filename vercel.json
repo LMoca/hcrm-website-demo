@@ -6,6 +6,31 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/wp-admin{/}?",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/wp-admin/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/studio{/}?",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/admin{/}?",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/sitemap_index.xml",
       "permanent": true
@@ -113,6 +138,36 @@
     {
       "source": "/third-party-administrators{/}?",
       "destination": "/third-party-administrators-2/",
+      "permanent": true
+    },
+    {
+      "source": "/b-chronicimpactscorewhitepaper-extended{/}?",
+      "destination": "/wp-content/uploads/2025/09/B-ChronicImpactScoreWhitePaper-Extended.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/c-hcrm-announcement-covid-19{/}?",
+      "destination": "/wp-content/uploads/2025/09/C-HCRM-Announcement-COVID-19.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/d-impactofpredictiveanalytics{/}?",
+      "destination": "/wp-content/uploads/2025/09/D-ImpactofPredictiveAnalytics.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/e-soc2certificationannouncement{/}?",
+      "destination": "/wp-content/uploads/2025/09/E-SOC2CertificationAnnouncement.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/f-2018-hrmsoa2016comparison20180131{/}?",
+      "destination": "/wp-content/uploads/2025/09/F-2018-HRMSOA2016Comparison20180131.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/hcrm-impact-of-predictive-analytics-2019-08-01{/}?",
+      "destination": "/wp-content/uploads/2025/10/HCRM-Impact-of-Predictive-Analytics-2019-08-01.pdf",
       "permanent": true
     },
     {
@@ -1156,15 +1211,97 @@
     {
       "source": "/author/teagen/feed{/}?",
       "destination": "/feed.xml"
+    },
+    {
+      "source": "/:studio(edit-[0-9a-f]+)/:path*",
+      "destination": "/:studio/index.html"
+    },
+    {
+      "source": "/cms-preview/:path([^.]*)",
+      "destination": "/cms-preview/index.html"
     }
   ],
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!edit-|cms-preview).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://api.hsforms.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://cdn.sanity.io; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        }
+      ]
+    },
+    {
+      "source": "/edit-:path(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet, noimageindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        }
+      ]
+    },
+    {
+      "source": "/cms-preview:path(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet, noimageindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
         },
         {
           "key": "Referrer-Policy",
@@ -1190,6 +1327,19 @@
         {
           "key": "Content-Type",
           "value": "application/rss+xml; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
         }
       ]
     }

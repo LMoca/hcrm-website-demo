@@ -22,8 +22,8 @@ export function Panel({
 }) {
   return (
     <figure
-      className={`overflow-hidden rounded-[1.25rem] border shadow-[0_40px_90px_-50px_rgba(11,27,43,0.45)] ${
-        dark ? "border-white/10 bg-navy-night text-white" : "border-rule bg-white text-ink"
+      className={`overflow-hidden rounded-[1.25rem] shadow-[0_40px_90px_-50px_rgba(11,27,43,0.45)] ${
+        dark ? "bg-navy-night text-white" : "bg-white text-ink"
       }`}
     >
       <div className={`flex items-center gap-3 border-b px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-[0.12em] md:px-5 ${dark ? "border-white/10" : "border-rule"}`}>

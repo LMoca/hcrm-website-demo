@@ -18,8 +18,8 @@ export function Archive({ title, path, crumb }: { title: string; path: string; c
           {articles.map((a) => (
             <li key={a.slug}>
               <Link to={`/${a.slug}/`} className="group grid gap-3 py-7 md:grid-cols-12 md:items-baseline">
-                <time dateTime={a.date} className="font-mono text-[12px] uppercase tracking-[0.12em] text-dim md:col-span-3">
-                  {formatDate(a.date)}
+                <time dateTime={a.published} className="font-mono text-[12px] uppercase tracking-[0.12em] text-dim md:col-span-3">
+                  {formatDate(a.published)}
                 </time>
                 <span className="md:col-span-8">
                   <span className="block font-serif text-[1.4rem] leading-snug group-hover:text-navy">{a.title}</span>
@@ -67,7 +67,7 @@ export function Services() {
       </section>
       <section className="wrap grid gap-6 py-20 md:grid-cols-2">
         {solutions.map((s, i) => (
-          <Link key={s.slug} to={`/${s.slug}/`} className="card group overflow-hidden hover:border-navy hover:shadow-lg" data-reveal>
+          <Link key={s.slug} to={`/${s.slug}/`} className="card group overflow-hidden hover:shadow-lg" data-reveal>
             <Photo name={solutionPhoto[s.slug]} ratio="16/7" sizes="(min-width: 768px) 50vw, 100vw" className="!rounded-none" tint={false} />
             <div className="p-8">
               <p className="font-mono text-[11.5px] uppercase tracking-eyebrow text-cyan-deep">

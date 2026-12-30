@@ -2,11 +2,21 @@ import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { Answer, Checklist, FaqItems, PageHero } from "@/components/Blocks";
 import { Arrow } from "@/components/Icons";
-import { articleBySlug, articles, formatDate } from "@/data/resources";
+import { articleBySlug, articles, formatDate, readingMinutes, type Article } from "@/data/resources";
+import ArticleBody from "@/components/ArticleBody";
 import { faqGroups } from "@/data/faqs";
 import { OutcomeTrend, Pipeline } from "@/components/infographics/Panels";
 import Photo, { Tag } from "@/components/Photo";
 import { PeopleBand } from "@/components/People";
+
+/** "White paper · 4 min read · PDF" */
+function Meta({ a, className = "" }: { a: Article; className?: string }) {
+  return (
+    <span className={`font-mono text-[11px] uppercase tracking-[0.12em] text-dim ${className}`}>
+      {readingMinutes(a)} min read{a.pdf ? " · PDF" : ""}
+    </span>
+  );
+}
 
 export function Resources() {
   const [feature, ...rest] = articles;
@@ -21,14 +31,18 @@ export function Resources() {
         lede="Case studies, white papers and product news from HCRM, plus a plain-English guide to healthcare analytics."
       />
       <section className="wrap py-20">
-        <Link to={`/${feature.slug}/`} className="card group grid gap-8 p-8 hover:border-navy md:grid-cols-12 md:p-12" data-reveal>
+        <Link to={`/${feature.slug}/`} className="card group grid gap-8 p-8 md:grid-cols-12 md:p-12" data-reveal>
           <div className="md:col-span-8">
             <span className="chip">{feature.topic}</span>
             <h2 className="mt-5 font-serif text-[2.2rem] leading-tight group-hover:text-navy">{feature.title}</h2>
             <p className="lede mt-4">{feature.summary}</p>
+            <span className="mt-6 inline-flex items-center gap-1.5 font-semibold text-navy">
+              Read the case study <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </span>
+            <Meta a={feature} className="ml-4" />
           </div>
           <div className="flex flex-col justify-between gap-6 md:col-span-4 md:items-end">
-            <time dateTime={feature.date} className="font-mono text-[12px] uppercase tracking-[0.12em] text-dim">{formatDate(feature.date)}</time>
+            <time dateTime={feature.published} className="font-mono text-[12px] uppercase tracking-[0.12em] text-dim">{formatDate(feature.published)}</time>
             <Photo name="factory" ratio="16/10" sizes="(min-width: 768px) 30vw, 100vw" className="w-full">
               <Tag label="Cost per member" value="$825 → $450" tone="dark" className="bottom-3 left-3" />
             </Photo>
@@ -48,11 +62,12 @@ export function Resources() {
           {rest.map((a) => (
             <li key={a.slug} data-reveal>
               <Link to={`/${a.slug}/`} className="group grid gap-3 py-8 md:grid-cols-12 md:items-baseline">
-                <time dateTime={a.date} className="font-mono text-[12px] uppercase tracking-[0.12em] text-dim md:col-span-2">{formatDate(a.date)}</time>
+                <time dateTime={a.published} className="font-mono text-[12px] uppercase tracking-[0.12em] text-dim md:col-span-2">{formatDate(a.published)}</time>
                 <span className="md:col-span-2"><span className="chip">{a.topic}</span></span>
                 <span className="md:col-span-7">
                   <span className="block font-serif text-[1.5rem] leading-snug group-hover:text-navy">{a.title}</span>
                   <span className="mt-1 block text-[15px] text-ink2">{a.summary}</span>
+                  <Meta a={a} className="mt-2 block" />
                 </span>
                 <Arrow className="h-5 w-5 text-navy transition-transform group-hover:translate-x-1 md:col-span-1 md:justify-self-end" />
               </Link>
@@ -77,25 +92,26 @@ export function ArticlePage({ slug }: { slug: string }) {
         lede={a.summary}
       >
         <p className="mt-6 font-mono text-[12px] uppercase tracking-[0.12em] text-dim">
-          <time dateTime={a.date}>{formatDate(a.date)}</time> · Health Cost &amp; Risk Management
+          Published <time dateTime={a.published}>{formatDate(a.published)}</time> · Health Cost &amp; Risk Management · {readingMinutes(a)} min read
         </p>
+        {a.pdf && (
+          <a href={a.pdf} target="_blank" rel="noopener" className="btn-ghost mt-6">
+            Download the PDF <Arrow />
+          </a>
+        )}
       </PageHero>
       <article className="wrap py-20">
         <div className="prose-hcrm mx-auto max-w-prose">
-          {a.body.map((b, i) => (
-            <div key={i}>
-              {b.heading && <h2>{b.heading}</h2>}
-              {b.paragraphs.map((p) => (
-                <p key={p.slice(0, 32)}>{p}</p>
-              ))}
-            </div>
-          ))}
+          {a.source === "pdf" && a.pdfLabel && (
+            <p className="!mb-8 font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Full text of the {a.pdfLabel}</p>
+          )}
+          <ArticleBody blocks={a.body} />
           {a.pdf && (
             <a href={a.pdf} target="_blank" rel="noopener" className="btn-ghost mt-6">
-              Download the full PDF <Arrow />
+              Download the original PDF <Arrow />
             </a>
           )}
-          <div className="mt-14 rounded-2xl border border-rule bg-white p-7 text-[15px] text-ink2">
+          <div className="mt-14 rounded-2xl bg-white p-7 text-[15px] text-ink2 edge">
             <strong className="text-ink">About Health Cost &amp; Risk Management, LLC.</strong> HCRM performs predictive modeling and specializes in collecting and processing claims and related health plan data for TPAs, brokers, provider networks, physician groups and other clients. Each month it predicts every member's medical cost, pharmacy cost, ER visits and inpatient days for the next 12 months, and assesses compliance with national standards of care for 19 chronic diseases and four preventive categories.
           </div>
         </div>
@@ -113,8 +129,8 @@ export function ArticlePage({ slug }: { slug: string }) {
           <p className="eyebrow">Keep reading</p>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             {more.map((m) => (
-              <Link key={m.slug} to={`/${m.slug}/`} className="card group p-7 hover:border-navy">
-                <time dateTime={m.date} className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">{formatDate(m.date)}</time>
+              <Link key={m.slug} to={`/${m.slug}/`} className="card group p-7">
+                <time dateTime={m.published} className="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">{formatDate(m.published)}</time>
                 <span className="mt-3 block font-serif text-[1.25rem] leading-snug group-hover:text-navy">{m.title}</span>
               </Link>
             ))}
@@ -213,7 +229,7 @@ export function Guide() {
           <h2 className="h-section max-w-3xl">The four types of healthcare analytics</h2>
           <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {guideTypes.map((t, i) => (
-              <article key={t.name} className={`flex flex-col rounded-2xl border p-7 ${i === 2 ? "border-navy bg-navy text-white" : "border-rule bg-paper"}`} data-reveal>
+              <article key={t.name} className={`flex flex-col rounded-2xl p-7 ${i === 2 ? "bg-navy text-white" : "edge bg-white"}`} data-reveal>
                 <p className={`font-mono text-[12px] ${i === 2 ? "text-cyan" : "text-cyan-deep"}`}>0{i + 1} · {t.q}</p>
                 <h3 className={`h-card mt-3 ${i === 2 ? "!text-white" : ""}`}>{t.name}</h3>
                 <p className={`mt-3 text-[15px] ${i === 2 ? "text-white/80" : "text-ink2"}`}>{t.def}</p>

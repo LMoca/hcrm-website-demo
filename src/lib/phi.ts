@@ -1,4 +1,4 @@
-// A guardrail for free-text fields on the website. The site, and the CRM its contact form posts to,
+// A guardrail for free-text fields on the website. The site, and the email service its contact form sends through (Resend),
 // are not set up to receive protected health information (PHI) under HIPAA, so messages that look like
 // they carry member identifiers are stopped before they are sent.
 //

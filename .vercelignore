@@ -1,0 +1,29 @@
+# Files Vercel doesn't need to build or serve the website. They stay in git (the team reads them); this only
+# keeps them out of the upload Vercel builds from. Everything the build uses is kept: src/, public/, api/,
+# studio/ (the CMS and its preview are built on Vercel), scripts/ (except the local-only ones below), and the
+# config files at the top level.
+
+# notes and guides
+*.md
+docs/
+
+# local tools and tests (npm run studio:demo, test:cms, test:contact), never run on Vercel
+scripts/studio-demo.mjs
+scripts/cms-test.mjs
+scripts/contact-test.mjs
+
+# generated locally, rebuilt on Vercel
+dist/
+content/sanity/
+src/data/cms-content.json
+studio/reserved-paths.json
+studio/dist/
+.studio-demo/
+.sanity/
+
+# local settings
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/

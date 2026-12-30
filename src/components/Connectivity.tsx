@@ -66,7 +66,7 @@ export function ConnectivityDiagram({
       {nodes.map((n) => (
         <div key={n.name} className="absolute w-[30%] -translate-x-1/2 -translate-y-1/2" style={{ left: `${n.x}%`, top: `${n.y}%` }}>
           <div
-            className="rounded-xl border border-rule bg-white px-2.5 py-2 text-center shadow-[0_12px_30px_-18px_rgba(11,27,43,0.45)] transition-colors hover:border-cyan sm:px-3"
+            className="rounded-xl bg-white px-2.5 py-2 text-center shadow-[0_12px_30px_-18px_rgba(11,27,43,0.45)] transition-colors sm:px-3"
             data-reveal="zoom"
           >
             <p className="text-[11.5px] font-semibold leading-tight text-ink sm:text-[13.5px]">{n.name}</p>

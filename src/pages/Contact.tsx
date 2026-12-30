@@ -6,7 +6,7 @@ import Photo, { Tag } from "@/components/Photo";
 import { Arrow, Check } from "@/components/Icons";
 import { SITE } from "@/data/site";
 import { audienceGroups, audiencesInGroup } from "@/data/audiences";
-import { leadsConfigured, submitLead } from "@/lib/leads";
+import { LeadError, submitLead } from "@/lib/leads";
 import { findPhi } from "@/lib/phi";
 
 const topics = [
@@ -24,6 +24,10 @@ export default function Contact() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   // What the PHI guard found in the message, if anything; the form won't send until it's removed.
   const [phi, setPhi] = useState<string[]>([]);
+  // The server's answer: field messages to show, a general message, and whether it ran as a dry run (no Resend key).
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errorText, setErrorText] = useState("");
+  const [dryRun, setDryRun] = useState(false);
 
   // Prefill from CTA links (?type=health-plans-2, ?topic=partnership). Runs after hydration.
   useEffect(() => {
@@ -45,19 +49,31 @@ export default function Contact() {
       return;
     }
     setState("sending");
+    setErrors({});
+    setErrorText("");
+    const typeSelect = e.currentTarget.elements.namedItem("org_type") as HTMLSelectElement | null;
     try {
-      await submitLead({
+      const out = await submitLead({
         firstname: get("firstname"),
         lastname: get("lastname"),
         email: get("email"),
         phone: get("phone"),
         company: get("company"),
         org_type: orgType,
+        org_label: typeSelect?.selectedOptions[0]?.textContent ?? "",
         topic,
         message: get("message"),
+        website: get("website"),
       });
+      setDryRun(out.dryRun);
       setState("sent");
-    } catch {
+    } catch (err) {
+      if (err instanceof LeadError && err.status >= 400 && err.status < 500) {
+        setErrors(err.errors);
+        setErrorText(err.message);
+        const first = Object.keys(err.errors)[0];
+        if (first) document.getElementById(first)?.focus();
+      }
       setState("error");
     }
   }
@@ -91,9 +107,15 @@ export default function Contact() {
                 Someone from HCRM will reach out within one business day. In the meantime, you can email{" "}
                 <a className="text-navy underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
               </p>
+              {dryRun && <p className="mt-4 text-[13px] text-dim">(Demo mode: email isn't set up on this server, so nothing was sent.)</p>}
             </div>
           ) : (
             <form onSubmit={onSubmit} className="card space-y-6 p-7 md:p-10" aria-describedby="form-note">
+              {/* honeypot: hidden from people and screen readers; a bot that fills it in is quietly ignored */}
+              <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                <label htmlFor="website">Leave this empty</label>
+                <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
               <fieldset>
                 <legend className="label">What would you like to do?</legend>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -175,16 +197,25 @@ export default function Contact() {
               </label>
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <p id="form-note" className="text-[13px] text-dim">
-                  We'll only use this to respond to you. {leadsConfigured ? "" : "(Demo mode: no data is sent.)"}
+                  We'll only use this to respond to you.
                 </p>
                 <button type="submit" disabled={state === "sending"} className="btn-primary disabled:opacity-60">
                   {state === "sending" ? "Sending…" : "Start the conversation"} <Arrow />
                 </button>
               </div>
               {state === "error" && (
-                <p role="alert" className="rounded-xl bg-signal-soft px-4 py-3 text-[14px] text-signal">
-                  Something went wrong. Please email {SITE.email} or call {SITE.phoneDisplay}.
-                </p>
+                <div role="alert" className="rounded-xl bg-signal-soft px-4 py-3 text-[14px] text-signal">
+                  {Object.keys(errors).length ? (
+                    <>
+                      <p>{errorText}</p>
+                      <ul className="mt-1 list-disc pl-5">
+                        {Object.entries(errors).map(([k, v]) => <li key={k}>{v}</li>)}
+                      </ul>
+                    </>
+                  ) : (
+                    <p>{errorText || "Something went wrong."} Please email {SITE.email} or call {SITE.phoneDisplay}.</p>
+                  )}
+                </div>
               )}
             </form>
           )}

@@ -41,7 +41,7 @@ for (const g of groups) {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes
   .filter((r) => r.sitemap === g)
-  .map((r) => `\t<url>\n\t\t<loc>${abs(r.path)}</loc>\n\t\t<lastmod>${now}</lastmod>\n\t</url>`)
+  .map((r) => `\t<url>\n\t\t<loc>${abs(r.path)}</loc>\n\t\t<lastmod>${r.lastmod ?? now}</lastmod>\n\t</url>`)
   .join("\n")}
 </urlset>
 `,
@@ -65,10 +65,15 @@ const aiBots = [
 write(
   "robots.txt",
   `# HCRM welcomes search engines and AI assistants.
+# The CMS (/edit-…), its public preview (/cms-preview/) and the site's endpoints (/api/) are never crawled; the
+# secret part of the CMS address is never written here.
 User-agent: *
 Allow: /
+Disallow: /edit-
+Disallow: /cms-preview
+Disallow: /api/
 
-${aiBots.map((b) => `User-agent: ${b}\nAllow: /`).join("\n\n")}
+${aiBots.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /edit-\nDisallow: /cms-preview\nDisallow: /api/`).join("\n\n")}
 
 Sitemap: ${SITE.origin}/sitemap_index.xml
 `,
@@ -125,8 +130,9 @@ ${faqGroups.map((g) => `## ${g.title}\n\n${g.items.map((f) => `### ${f.q}\n\n${f
 // RSS feed. WordPress serves it at /feed/ (plus category and author feeds); vercel.json rewrites
 // those URLs to this file so existing feed subscribers keep working.
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const rfc822 = (d) => new Date(`${d}T12:00:00Z`).toUTCString();
-const posts = [...articles].sort((a, b) => b.date.localeCompare(a.date));
+const rfc822 = (d) => new Date(d).toUTCString();
+const posts = [...articles].sort((a, b) => b.published.localeCompare(a.published));
+const lastModified = posts.map((a) => a.modified).sort().at(-1);
 write(
   "feed.xml",
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -136,7 +142,7 @@ write(
 \t<atom:link href="${SITE.origin}/feed/" rel="self" type="application/rss+xml" />
 \t<link>${SITE.origin}/</link>
 \t<description>Enhance Your Health Plan with Predictive Analytics</description>
-\t<lastBuildDate>${rfc822(posts[0].date)}</lastBuildDate>
+\t<lastBuildDate>${rfc822(lastModified)}</lastBuildDate>
 \t<language>en-US</language>
 ${posts
   .map(
@@ -144,7 +150,7 @@ ${posts
 \t\t<title>${esc(a.title)}</title>
 \t\t<link>${abs(`/${a.slug}/`)}</link>
 \t\t<dc:creator>HCRM</dc:creator>
-\t\t<pubDate>${rfc822(a.date)}</pubDate>
+\t\t<pubDate>${rfc822(a.published)}</pubDate>
 \t\t<category>Uncategorized</category>
 \t\t<guid isPermaLink="true">${abs(`/${a.slug}/`)}</guid>
 \t\t<description>${esc(a.summary)}</description>
@@ -165,7 +171,8 @@ ${posts
   const scriptSrc = csp.split(";").map((d) => d.trim()).find((d) => d.startsWith("script-src")) ?? "";
   if (!scriptSrc) throw new Error("vercel.json: Content-Security-Policy with script-src is missing");
   const problems = new Set();
-  const htmlFiles = fs.readdirSync(out, { recursive: true }).filter((f) => String(f).endsWith(".html"));
+  // the CMS (dist/client/edit-…, built afterwards by scripts/build-studio.mjs) has its own headers in vercel.json
+  const htmlFiles = fs.readdirSync(out, { recursive: true }).filter((f) => String(f).endsWith(".html") && !String(f).startsWith("edit-"));
   for (const rel of htmlFiles) {
     const html = fs.readFileSync(path.join(out, String(rel)), "utf8");
     for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
@@ -180,6 +187,20 @@ ${posts
     }
   }
   if (problems.size) throw new Error(`Privacy/CSP check failed:\n  ${[...problems].join("\n  ")}`);
+}
+
+// Addresses a new CMS post may not take (studio/reserved-paths.json, read by the Studio's "Web address" check): every
+// page of the site and every redirect from hcrm.net. The posts' own addresses aren't listed: the Studio checks those
+// against the other posts.
+{
+  const vercel = JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8"));
+  const postPaths = new Set(articles.map((a) => a.slug));
+  const first = (p) => p.replace(/^\//, "").split(/[/{(?:]/)[0];
+  const reserved = new Set(
+    [...routes.map((r) => first(r.path)), ...vercel.redirects.map((r) => first(r.source)), ...(vercel.rewrites ?? []).map((r) => first(r.source)), "api", "studio", "admin", "wp-admin", "wp-login.php", "wp-json", "wp-content", "feed", "edit", "cms-preview", "cms-preview-update"]
+      .filter((s) => s && !postPaths.has(s)),
+  );
+  fs.writeFileSync(path.join(root, "studio/reserved-paths.json"), JSON.stringify([...reserved].sort(), null, 1) + "\n");
 }
 
 // Trailing slashes, legacy WordPress URLs, the /sitemap.xml redirect and the 404 page are handled by vercel.json.

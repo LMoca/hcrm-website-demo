@@ -136,7 +136,7 @@ function Dashboard({ t }: { t: number }) {
   const draw = seg(t, 0.25, 0.95);
 
   return (
-    <figure className="overflow-hidden rounded-[1.1rem] border border-rule bg-white text-ink shadow-[0_60px_120px_-50px_rgba(11,27,43,0.55)]">
+    <figure className="overflow-hidden rounded-[1.1rem] bg-white text-ink shadow-[0_60px_120px_-50px_rgba(11,27,43,0.55)]">
       {/* Window bar */}
       <div className="flex items-center gap-3 border-b border-rule bg-paper/60 px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-[0.12em]">
         <span className="flex gap-1.5" aria-hidden="true">

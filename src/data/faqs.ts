@@ -1,8 +1,9 @@
 import type { Faq } from "./types";
+import { cms } from "./cms";
 
 // Site-wide questions buyers and AI assistants ask about HCRM. Answers are written
 // to stand alone (no "see above") so they can be quoted out of context.
-export const faqGroups: { title: string; items: Faq[] }[] = [
+export const builtInFaqGroups: { title: string; items: Faq[] }[] = [
   {
     title: "About HCRM",
     items: [
@@ -17,6 +18,26 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
       {
         q: "How long has HCRM been in business?",
         a: "HCRM has provided predictive modeling since 2004, when it pioneered accurate predictive modeling tools for the small to mid-size self-funded market, which until then had been available only to large organizations. One client relationship has lasted more than 17 years.",
+      },
+      {
+        q: "Where is HCRM located?",
+        a: "HCRM (Health Cost & Risk Management, LLC) is headquartered in Chicago, Illinois, and serves organizations across the United States. All client data is stored in the U.S.",
+      },
+      {
+        q: "Is HCRM HIPAA compliant?",
+        a: "HCRM works with health plan data as a HIPAA business associate: it signs a business associate agreement (BAA) with each client before receiving any protected health information. Its Health Risk Monitor platform is SOC 2 Type 2 certified, independently audited since 2018 by AARC 360, and all data is stored in the United States.",
+      },
+      {
+        q: "Does HCRM use AI?",
+        a: "Yes. HCRM's Health Risk Monitor uses AI-driven predictive modeling, built on the award-winning MITCH engine, to forecast each health plan member's clinical events and costs for the next 12 months from medical and pharmacy claims, eligibility and EMR data.",
+      },
+      {
+        q: "Who are HCRM's partners?",
+        a: "HCRM partners with Mediterranean Wellness (MedWell) for wellness programs, Pluritem (part of Milliman since 2024) for integrated EMR data, Upswing Health for musculoskeletal care, and AARC 360 for security and privacy audits. HCRM has also been an active member of SIIA, the association for the self-funded health plan market, since 2014.",
+      },
+      {
+        q: "What do clients say about HCRM?",
+        a: "HCRM's clients most often point to its customer support and to the value of its forecasts. One client has worked with HCRM for more than 17 years and calls it the strongest technology platform in medical AI and predictive modeling; others describe a partnership rather than a vendor relationship, with quick, helpful answers and insight that helps employers limit or avoid high-cost claims.",
       },
     ],
   },
@@ -67,11 +88,73 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
     ],
   },
   {
+    title: "Healthcare predictive analytics, explained",
+    items: [
+      {
+        q: "What is predictive modeling in healthcare?",
+        a: "Predictive modeling in healthcare uses statistical models and machine learning on past claims, pharmacy, eligibility and clinical data to forecast what is likely to happen next: which members will become high-cost, which will have an ER visit or hospital stay, and what the plan will spend. HCRM's Health Risk Monitor forecasts medical cost, pharmacy cost, ER visits and inpatient days for every member for the next 12 months.",
+      },
+      {
+        q: "How can a health plan identify high-cost claimants before the claims happen?",
+        a: "By forecasting from members' current clinical condition rather than last year's spending. HCRM's Health Risk Monitor scores every member from 24 months of medical and pharmacy claims, flags future high-cost members, potential transplants and specialty drug use, and its Daily Dashboard alerts on new events, such as strokes or inpatient admissions, from daily claims feeds.",
+      },
+      {
+        q: "What is a high-cost claimant?",
+        a: "A high-cost claimant is a plan member whose claims are far above average, often from catastrophic events, transplants, cancer or high-cost specialty drugs. A small share of members typically drives a large share of a plan's spending, which is why predictive analytics focuses on finding them early. In stop-loss insurance, a claimant whose costs exceed the specific deductible is called a shock loss.",
+      },
+      {
+        q: "What is risk stratification in population health?",
+        a: "Risk stratification sorts a population into groups by how likely members are to need care and how much that care will cost, so care management goes where it does the most good. HCRM's Health Risk Monitor stratifies members by many clinical and financial measures, including predicted cost, risk relative to national norms, acute-care risk and the Chronic Impact Score, and updates every member monthly.",
+      },
+      {
+        q: "What is the Chronic Impact Score?",
+        a: "The Chronic Impact Score is HCRM's measure of the long-term impact of a member's co-morbid chronic conditions and poor compliance with standards of care. Because it focuses on gaps in care rather than spending, it identifies members who would benefit from intervention before their projected cost alone would mark them as high-risk.",
+      },
+      {
+        q: "What are gaps in care?",
+        a: "Gaps in care are recommended treatments, tests or screenings a patient hasn't received, such as colorectal cancer screening for adults aged 50 to 75 or regular monitoring for patients on blood thinners. HCRM's Health Risk Monitor checks every member against 128 clinical standards of care, and gaps in care are among the main drivers of future cost it reports.",
+      },
+      {
+        q: "What are the four types of healthcare analytics?",
+        a: "Descriptive analytics shows what happened, diagnostic analytics explains why it happened, predictive analytics forecasts what will happen, and prescriptive analytics recommends what to do. HCRM's Health Risk Monitor is predictive: it forecasts each member's cost and clinical events for the next 12 months, and its Care Management Module connects those forecasts to outreach.",
+      },
+    ],
+  },
+  {
+    title: "Stop-loss, renewals & program ROI",
+    items: [
+      {
+        q: "Can predictive analytics help at a stop-loss renewal?",
+        a: "Yes. HCRM's Health Risk Monitor forecasts each group's cost 12 months out and flags members likely to exceed the specific deductible, potential transplants, specialty drug use and infusions, and the top 10 forecast members. Self-funded employers, brokers and TPAs use these reports to support stop-loss negotiations, and stop-loss underwriters use them to quote renewals faster and more accurately.",
+      },
+      {
+        q: "How do stop-loss carriers and captives monitor risk during the policy year?",
+        a: "With monthly forecasts and daily claims alerts. HCRM's Health Risk Monitor updates every member monthly, and its Daily Dashboard flags new plan members likely to hit the specific deductible within the policy period, so carriers, MGUs and captives can spot new shock losses before the claims are incurred.",
+      },
+      {
+        q: "How do you prove a care management or wellness program saved money?",
+        a: "By comparing participants with similar members who didn't participate. HCRM tracks participants' claims cost, utilization, risk-score trends and compliance with standards of care over time and against non-participants, and produces standardized reports that show program effectiveness and return on investment (ROI) in dollars. The Health Risk Monitor Playground trends any cohort against a baseline.",
+      },
+      {
+        q: "How can a self-funded employer lower healthcare costs without cutting benefits?",
+        a: "By finding the members whose costs are about to rise and helping them sooner. Chronic illness and gaps in care are the primary drivers of future claims, so HCRM's Health Risk Monitor identifies members with unmanaged chronic conditions and missed care, routes them to care management, and measures whether those programs reduce cost. A claim avoided is money saved.",
+      },
+      {
+        q: "What should I look for in a healthcare predictive analytics vendor?",
+        a: "Proven accuracy, data you already have, security, and support. Ask how the model's accuracy was tested, which data sources it accepts, whether the vendor signs a BAA and holds SOC 2 Type 2, how reports reach your team and clients, and how long implementation and training take. HCRM's model led the industry in clinical predictive accuracy in a comparison with the Society of Actuaries' 2016 study, it accepts data from more than 250 medical and pharmacy sources, it is SOC 2 Type 2 certified, and organizations can try it free for one month on their own claims.",
+      },
+    ],
+  },
+  {
     title: "Getting started",
     items: [
       {
         q: "Can we try HCRM before committing?",
         a: "Yes. HCRM runs an online walkthrough using 24 months of real, de-identified claims and eligibility data in the Health Risk Monitor interface. Afterward, organizations can try the solution free for one month on their own medical and pharmacy claims, after signing a business associate agreement (BAA) with HCRM.",
+      },
+      {
+        q: "What does an HCRM demo show?",
+        a: "An HCRM walkthrough shows Health Risk Monitor running on 24 months of real, de-identified claims and eligibility data: member risk scores and 12-month forecasts, risk stratification, gaps in care and outcome reports. No protected health information is shared to see it, and afterward organizations can try HCRM free for one month on their own medical and pharmacy claims.",
       },
       {
         q: "How much does HCRM cost?",
@@ -85,4 +168,19 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
   },
 ];
 
+/** The FAQs the site shows: the CMS's once it has some (Content → FAQs), the built-in ones otherwise. */
+export const faqGroups = cms?.faqGroups.length ? cms.faqGroups : builtInFaqGroups;
+
 export const allFaqs = faqGroups.flatMap((g) => g.items);
+
+// The home page's questions. Built in, they're picked by question, not position, so adding an FAQ elsewhere can't
+// change what home shows; in the CMS, by each FAQ's "Also show on the home page" switch.
+export const homeQuestions = [
+  "What is HCRM?",
+  "What is Health Risk Monitor (HRM)?",
+  "How is predictive analytics different from standard claims reporting?",
+  "What data does HCRM need, and who sends it?",
+  "Can we try HCRM before committing?",
+];
+const builtInAll = builtInFaqGroups.flatMap((g) => g.items);
+export const homeFaqs: Faq[] = cms?.faqGroups.length && cms.homeFaqs.length ? cms.homeFaqs : homeQuestions.map((q) => builtInAll.find((f) => f.q === q)!);

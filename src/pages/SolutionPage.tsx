@@ -4,7 +4,7 @@ import { Answer, Checklist, FaqList, PageHero } from "@/components/Blocks";
 import { Arrow } from "@/components/Icons";
 import { solutionBySlug, solutions } from "@/data/solutions";
 import { audienceBySlug } from "@/data/audiences";
-import Photo from "@/components/Photo";
+import Photo, { Backdrop } from "@/components/Photo";
 import { solutionPhoto } from "@/data/photos";
 import { InfographicSection, ServiceInfographic } from "@/components/infographics/Panels";
 import { RiskScene } from "@/components/home/Scenes";
@@ -90,6 +90,16 @@ const visual: Record<string, { title: string; body: string }> = {
   },
 };
 
+// Faint photos behind the rows that would otherwise be blank (Backdrop): [sidebar, FAQ]. Always people at work in
+// healthcare risk management, matched to the solution, and none repeats a photo already on that solution's page.
+const backdrops: Record<string, [PhotoKey, PhotoKey]> = {
+  "healthcare-predictive-analytics": ["laptop", "careTeam"],
+  "data-normalization-and-validation": ["laptop", "review"],
+  "clinical-reporting-and-outcome-assessment": ["consult", "clinicVisit"],
+  "healthcare-management": ["nurse", "consult"],
+  "stop-loss-reporting": ["boardroom", "laptop"],
+};
+
 export default function SolutionPage({ slug }: { slug: string }) {
   const s = solutionBySlug(slug);
   const others = solutions.filter((o) => o.slug !== slug);
@@ -119,7 +129,7 @@ export default function SolutionPage({ slug }: { slug: string }) {
         </InfographicSection>
       )}
 
-      <section className="wrap grid gap-16 py-24 lg:grid-cols-12">
+      <section className="wrap grid gap-16 overflow-clip py-24 lg:grid-cols-12">
         <div className="max-w-4xl lg:col-span-12">
           <Answer>{s.answer}</Answer>
         </div>
@@ -133,7 +143,8 @@ export default function SolutionPage({ slug }: { slug: string }) {
             </div>
           ))}
         </article>
-        <aside className="lg:col-span-5">
+        <aside className="relative isolate lg:col-span-5">
+          <Backdrop name={backdrops[s.slug]?.[0] ?? "analysts"} className="-right-10 left-0 top-[24rem] bottom-0" />
           <div className="card sticky top-28 p-8" data-reveal>
             <p className="eyebrow">Most used by</p>
             <ul className="mt-5 space-y-3">
@@ -164,14 +175,14 @@ export default function SolutionPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <FaqList faqs={s.faqs} />
+      <FaqList faqs={s.faqs} photo={backdrops[s.slug]?.[1]} />
 
       <section className="border-t border-rule bg-paper2">
         <div className="wrap py-16">
           <p className="eyebrow">Other solutions</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((o) => (
-              <Link key={o.slug} to={`/${o.slug}/`} className="card group p-6 hover:border-navy">
+              <Link key={o.slug} to={`/${o.slug}/`} className="card group p-6">
                 <span className="font-mono text-[11px] uppercase tracking-eyebrow text-cyan-deep">{o.kicker}</span>
                 <span className="mt-2 block font-serif text-[1.2rem] leading-snug group-hover:text-navy">{o.name}</span>
               </Link>

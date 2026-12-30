@@ -73,8 +73,18 @@
   .link-arrow {
     @apply inline-flex items-center gap-1.5 font-semibold text-navy underline-offset-4 hover:underline;
   }
+  /* Rounded boxes have no outline: a soft shadow shows their edge on the cream paper, and linked ones lift on hover. */
+  .card,
+  .edge {
+    box-shadow: 0 1px 2px rgb(11 27 43 / 0.04), 0 10px 28px -18px rgb(11 27 43 / 0.24);
+  }
   .card {
-    @apply rounded-2xl border border-rule bg-white;
+    @apply rounded-2xl bg-white;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  a.card:hover,
+  a.card:focus-visible {
+    box-shadow: 0 1px 2px rgb(11 27 43 / 0.05), 0 22px 44px -22px rgb(11 27 43 / 0.34);
   }
   .rule-t {
     @apply border-t border-rule;
@@ -293,4 +303,19 @@ details[open] .faq-plus {
 @media (prefers-reduced-motion: reduce) {
   .band-frame { clip-path: none; }
   .band-zoom, .band-copy, .drift-l, .drift-r { transform: none; opacity: 1; }
+}
+
+/* Backdrop (src/components/Photo.tsx): a faint photo of people that melts into the paper on every side. */
+.backdrop {
+  min-height: 15rem;
+  -webkit-mask-image: radial-gradient(ellipse 70% 64% at 50% 50%, #000 30%, transparent 82%);
+  mask-image: radial-gradient(ellipse 70% 64% at 50% 50%, #000 30%, transparent 82%);
+}
+.backdrop img {
+  opacity: 0.22;
+  filter: grayscale(0.3) saturate(0.9);
+  mix-blend-mode: multiply;
+}
+@media print {
+  .backdrop { display: none !important; }
 }

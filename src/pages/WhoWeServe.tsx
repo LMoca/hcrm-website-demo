@@ -76,7 +76,7 @@ export default function WhoWeServe() {
               </div>
               <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
                 {audiencesInGroup(g.id).map((a) => (
-                  <Link key={a.slug} to={`/${a.slug}/`} className="card group flex flex-col overflow-hidden hover:-translate-y-0.5 hover:border-navy hover:shadow-lg" data-reveal>
+                  <Link key={a.slug} to={`/${a.slug}/`} className="card group flex flex-col overflow-hidden hover:-translate-y-0.5 hover:shadow-lg" data-reveal>
                     <Photo name={audiencePhoto[a.slug]} ratio="16/8" sizes="(min-width: 1024px) 30vw, 100vw" className="!rounded-none" tint={false} />
                     <div className="flex-1 px-7 pt-6">
                       <h3 className="h-card group-hover:text-navy">{a.name}</h3>

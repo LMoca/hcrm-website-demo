@@ -12,6 +12,9 @@ export type Head = {
   crumbs?: Crumb[];
   schema?: object[];
   noindex?: boolean;
+  /** Articles: when it was published and last modified (ISO 8601). */
+  published?: string;
+  modified?: string;
 };
 
 const ORG_ID = `${SITE.origin}/#organization`;
@@ -119,11 +122,12 @@ export const serviceSchema = (o: { name: string; description: string; path: stri
   isRelatedTo: { "@id": PRODUCT_ID },
 });
 
-export const articleSchema = (o: { title: string; description: string; path: string; date: string }) => ({
+export const articleSchema = (o: { title: string; description: string; path: string; published: string; modified: string }) => ({
   "@type": "Article",
   headline: o.title,
   description: o.description,
-  datePublished: o.date,
+  datePublished: o.published,
+  dateModified: o.modified,
   url: url(o.path),
   mainEntityOfPage: url(o.path),
   author: { "@id": ORG_ID },
@@ -186,6 +190,8 @@ export function renderHead(head: Head): string {
     `<meta name="robots" content="${head.noindex ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large"}" />`,
     `<link rel="canonical" href="${u}" />`,
     `<meta property="og:type" content="${head.type ?? "website"}" />`,
+    ...(head.published ? [`<meta property="article:published_time" content="${head.published}" />`] : []),
+    ...(head.modified ? [`<meta property="article:modified_time" content="${head.modified}" />`] : []),
     `<meta property="og:site_name" content="HCRM" />`,
     `<meta property="og:locale" content="en_US" />`,
     `<meta property="og:title" content="${t}" />`,

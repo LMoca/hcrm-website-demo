@@ -7,7 +7,13 @@ npm install
 npm run dev      # http://localhost:8081
 npm run build    # dist/client is the deployable static site
 npm run preview  # every URL ends in a slash, as on hcrm.net (/contact/)
+npm run studio:demo   # the CMS, locally, with no Sanity account (docs/CMS.md)
+                      # (also built into the site at /cms-preview/ for anyone to look around in)
+npm run test:cms      # CMS end to end: publish → build → pages
+npm run test:contact  # the contact form's server checks, with Resend stubbed
 ```
+
+Two platforms, one job each: **Sanity** holds the content HCRM's team edits (posts, FAQs, guidelines, contact details), and **Resend** delivers contact-form enquiries by email. Both are optional at build time: without their keys the site builds from its built-in content and the form runs as a dry run.
 
 ## Where things live
 
@@ -19,7 +25,10 @@ npm run preview  # every URL ends in a slash, as on hcrm.net (/contact/)
 | Connectivity section and diagram | `src/components/Connectivity.tsx` |
 | Head tags / JSON-LD builders | `src/lib/seo.ts` |
 | Closing CTA on every page | `src/components/CtaBand.tsx` (rendered by `Layout`) |
-| HubSpot form submission | `src/lib/leads.ts` — set `VITE_HUBSPOT_PORTAL_ID` / `VITE_HUBSPOT_FORM_ID` |
+| Contact form → email (Resend) | `api/contact.ts` (server), `src/lib/leads.ts` (browser) |
+| CMS (Sanity Studio) | `studio/`, `scripts/cms-pull.mjs`, `api/publish.ts`: see `docs/CMS.md` |
+| Public CMS preview (`/cms-preview/`) | `scripts/build-cms-preview.mjs`, `scripts/cms-preview/`: see `docs/CMS.md` |
+| What Vercel uploads | `.vercelignore` keeps notes, docs and local-only scripts out of the build upload |
 | Static HTML, sitemap, robots, llms.txt | `scripts/prerender.mjs` |
 | Vercel hosting: build output, trailing slashes, redirects, 404 | `vercel.json` |
 | Copy notes from the original site | `docs/content/` |
@@ -44,12 +53,38 @@ The build also writes `llms.txt` and `llms-full.txt`.
 
 Import the repo with the default settings; `vercel.json` sets the Vite build and the `dist/client` output. Every route is prerendered to its own `index.html`, so refreshing or deep-linking any page loads the real page. `trailingSlash` adds the slash WordPress adds (`/contact` → `/contact/`), `/sitemap.xml` 301s to the Yoast index, and unknown URLs get `404.html` with a real 404 status.
 
+## Contact form (Resend)
+
+`/contact/` posts JSON to `/api/contact` (a Vercel function). The function emails the enquiry to HCRM's team through Resend: plain text only, a one-line subject, and Reply goes straight to the visitor. Nothing leaves the browser for a third party, so the CSP's `connect-src` is just `'self'`.
+
+The checks match the BHCA and New Iron forms:
+- same-site requests only;
+- JSON of at most 16 KB;
+- a hidden honeypot field;
+- at most 5 submissions per visitor per 10 minutes;
+- every field cleaned and capped in length;
+- the PHI guard runs again on the server, so a message with member identifiers is refused even if the browser check is skipped.
+
+Setup:
+1. In Resend → **Domains**, add `hcrm.net` and put the SPF and DKIM records it shows in hcrm.net's DNS. Wait for "Verified".
+2. In Resend → **API Keys**, create a key with **Sending access** only, for that domain.
+3. In Vercel → Settings → Environment Variables (Production), add these:
+   - `RESEND_API_KEY`
+   - optionally `RESEND_FROM`; the default is `HCRM Website <website@hcrm.net>`
+   - optionally `CONTACT_TO`, comma-separated; the default is `info@hcrm.net`
+
+   Then redeploy.
+4. Send a test enquiry from `/contact/` and reply to it, to confirm Reply-To reaches the sender.
+
+Without `RESEND_API_KEY`, the function answers `dryRun: true` and logs only which fields were filled in, never their values. The thank-you screen then says nothing was sent. `npm run dev` runs the same function at `/api/contact`; put `RESEND_API_KEY` in `.env.local` to send real email locally.
+
 ## Open items for the client
 
 - 1200×630 share image (currently the live site's logo URL, as Yoast uses today)
 - Confirm the "12 to 18 months ahead" claim on the connectivity section (from a client meeting; HRM's published forecast window is 12 months)
 - Privacy policy text (`src/pages/Misc.tsx`); the terms are ported from hcrm.net
-- HubSpot portal and form IDs; the form needs `company`, `org_type` and `topic` properties
+- Resend: verify `hcrm.net` in Resend and confirm who should receive enquiries (`CONTACT_TO`, default info@hcrm.net)
+- Sanity: create the project and invite HCRM's editors (docs/CMS.md → One-time setup)
 - Confirm the Blue Cross / Medicaid wording on the Health Plans page (from client meeting notes, not hcrm.net)
 - Partner URLs for Pluritem, Upswing and AARC 360 (the live site links them to `#`)
 - Pharma line of business and the "5 products with variants" — details needed

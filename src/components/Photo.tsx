@@ -86,3 +86,28 @@ export function Tag({
     </div>
   );
 }
+
+/**
+ * A faint photo of people at work in healthcare risk management (clinicians, care managers, benefits advisors,
+ * underwriters, analysts) behind the empty part of a two-column row (the column under a short heading, or beside
+ * a narrow one), so the row doesn't read as blank paper. Decorative only: empty alt, hidden from screen readers,
+ * loaded lazily, and shown on large screens only (on phones the columns stack and nothing is empty).
+ * The parent needs `relative isolate`; place it with `className` (e.g. "inset-x-0 top-40 bottom-0").
+ */
+export function Backdrop({ name, className = "" }: { name: PhotoKey; className?: string }) {
+  const ph = photos[name];
+  return (
+    <div aria-hidden="true" className={`backdrop pointer-events-none absolute -z-10 hidden lg:block ${className}`}>
+      <img
+        src={photoSrc(ph, 800, 900)}
+        srcSet={`${photoSrc(ph, 560, 630)} 560w, ${photoSrc(ph, 800, 900)} 800w, ${photoSrc(ph, 1100, 1240)} 1100w`}
+        sizes="(min-width: 1024px) 34vw, 1px"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover"
+        style={{ objectPosition: ph.pos ?? "50% 40%" }}
+      />
+    </div>
+  );
+}

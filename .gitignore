@@ -23,3 +23,26 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# CMS (docs/CMS.md): content pulled at build time, the generated import seed, the Studio's packages, demo uploads
+src/data/cms-content.json
+content/sanity/
+studio/node_modules
+studio/dist
+.sanity
+.studio-demo
+
+# Vercel CLI's link to the project (vercel link), and local environment files of any name
+.vercel
+.env.*
+!.env.example
+
+# Other files the website doesn't need: TypeScript's build cache, test coverage, Windows and macOS folder files,
+# local Claude Code settings. (Notes and docs such as README.md and docs/ stay in git on purpose: .vercelignore
+# keeps them out of what Vercel builds from instead.)
+*.tsbuildinfo
+coverage/
+Thumbs.db
+desktop.ini
+._*
+.claude/settings.local.json

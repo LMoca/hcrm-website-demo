@@ -31,6 +31,8 @@ export type AppRoute = {
   section: "core" | "solution" | "audience" | "company" | "resource" | "other";
   /** One-line summary for llms.txt */
   summary: string;
+  /** Sitemap <lastmod>; defaults to the build time. */
+  lastmod?: string;
 };
 
 // Every URL and title, and the meta description wherever the live page has one, mirrors hcrm.net,
@@ -288,16 +290,19 @@ export const routes: AppRoute[] = [
     sitemap: "post",
     section: "resource",
     summary: a.summary,
+    lastmod: a.modified,
     head: {
-      title: t(a.title),
+      title: t(a.seoTitle ?? a.title),
       description: a.summary,
       path: `/${a.slug}/`,
       type: "article",
+      published: a.published,
+      modified: a.modified,
       crumbs: [
         { name: "Resources", path: "/resources/" },
         { name: a.title, path: `/${a.slug}/` },
       ],
-      schema: [articleSchema({ title: a.title, description: a.summary, path: `/${a.slug}/`, date: a.date })],
+      schema: [articleSchema({ title: a.title, description: a.summary, path: `/${a.slug}/`, published: a.published, modified: a.modified })],
     },
   })),
   {

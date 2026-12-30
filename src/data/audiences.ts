@@ -60,7 +60,7 @@ export const audiences: Audience[] = [
   {
     slug: "health-insurance-consultants-2",
     group: "advisors",
-    name: "Health Insurance Consultants & Brokers",
+    name: "Health Insurance Consultants",
     short: "Navigate plan options and point solutions with data, then show clients what your recommendations delivered.",
     title: "Predictive Analytics for Benefits Brokers & Consultants",
     description:
@@ -207,7 +207,7 @@ export const audiences: Audience[] = [
   {
     slug: "insurance-companies-with-fully-insured-plans-2",
     group: "risk",
-    name: "Insurance Companies with Fully Insured Plans",
+    name: "Insurance Companies With Fully Insured Plans",
     short: "Turn siloed legacy data into actionable forecasts for underwriting, large case management, retention and sales.",
     title: "Predictive Analytics for Fully Insured Carriers",
     description:
@@ -300,7 +300,7 @@ export const audiences: Audience[] = [
   {
     slug: "stop-loss-carriers-and-captives-2",
     group: "risk",
-    name: "Stop-Loss Carriers & Captives",
+    name: "Stop-Loss Carriers And Captives",
     short: "Predict shock losses, quote renewals faster, and watch every group in the captive through the policy year.",
     title: "Predictive Analytics for Stop-Loss Carriers & Captives",
     description:
@@ -347,7 +347,7 @@ export const audiences: Audience[] = [
   {
     slug: "clinics-and-healthcare-providers-2",
     group: "clinical",
-    name: "Clinics & Healthcare Providers",
+    name: "Clinics And Healthcare Providers",
     short: "Join EMR and claims data for a 360-degree view of every patient, and price direct contracts with confidence.",
     title: "Claims + EMR Analytics for Clinics & Providers",
     description:
@@ -522,7 +522,7 @@ export const audiences: Audience[] = [
   {
     slug: "health-management-mendors",
     group: "programs",
-    name: "Health Management & Wellness Vendors",
+    name: "Health Management Vendors",
     short: "Data management, analytics and outcomes reporting that make your program measurably better.",
     title: "Outcomes Reporting for Health & Wellness Vendors",
     description:

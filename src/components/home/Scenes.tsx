@@ -176,7 +176,7 @@ export function ConnectScene({ n, id }: { n?: string; id?: string }) {
 
             {/* Contained stage */}
             <div className="lg:col-span-8">
-              <div className="relative mx-auto aspect-[4/5] max-h-[58vh] w-full overflow-hidden rounded-[1.4rem] border border-rule bg-white shadow-[0_40px_90px_-50px_rgba(11,27,43,0.45)] sm:aspect-[16/10] sm:max-h-[66vh]">
+              <div className="relative mx-auto aspect-[4/5] max-h-[58vh] w-full overflow-hidden rounded-[1.4rem] bg-white shadow-[0_40px_90px_-50px_rgba(11,27,43,0.45)] sm:aspect-[16/10] sm:max-h-[66vh]">
                 <div className="grain absolute inset-0" aria-hidden="true" />
                 <svg viewBox="0 0 100 62.5" className="absolute inset-0 h-full w-full" aria-hidden="true">
                   {sources.map((s, i) => {
@@ -205,7 +205,7 @@ export function ConnectScene({ n, id }: { n?: string; id?: string }) {
                   return (
                     <div
                       key={s.name}
-                      className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-xl border border-rule bg-white px-3 py-2 shadow-sm sm:py-1.5 sm:pl-1.5"
+                      className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-xl bg-white px-3 py-2 shadow-sm sm:py-1.5 sm:pl-1.5"
                       style={{ left: `${x}%`, top: `${y}%`, opacity: lerp(0.15, 1, fly) }}
                     >
                       <Avatar name={s.face} size={30} className="!hidden sm:!inline-block" />
@@ -293,7 +293,7 @@ export function LossScene({ n }: { n?: string }) {
                 ]}
               />
               {/* Member 0417, in grayscale while nobody is watching, in color once HCRM reaches them */}
-              <div className="mt-8 flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-3 pr-5">
+              <div className="mt-8 flex items-center gap-4 rounded-2xl bg-white/[0.04] p-3 pr-5">
                 <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl">
                   <img
                     src={photoSrc(photos.member0417, 160, 192) + "&crop=faces"}
@@ -339,7 +339,7 @@ export function LossScene({ n }: { n?: string }) {
                   <span className="block text-[13.5px] font-semibold">&ldquo;Let's get your A1C checked this week.&rdquo;</span>
                 </span>
               </div>
-              <div className="overflow-hidden rounded-[1.25rem] border border-white/10 bg-white/[0.04]">
+              <div className="overflow-hidden rounded-[1.25rem] bg-white/[0.04]">
                 <div className="flex items-center gap-3 border-b border-white/10 px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-[0.12em]">
                   <span className="text-cyan">Member 0417 · 12-month claims</span>
                   <span className="ml-auto text-white/50">Illustrative member</span>
@@ -480,7 +480,7 @@ export function AudienceScene({ n }: { n?: string }) {
                     <li key={c.name} className="w-[78vw] max-w-[340px] shrink-0">
                       <Link
                         to={c.to}
-                        className="group flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-rule bg-white transition-shadow hover:shadow-xl"
+                        className="group flex h-full flex-col overflow-hidden rounded-[1.25rem] bg-white transition-shadow hover:shadow-xl"
                         style={{ transform: `translateY(${(1 - on) * 14}px)` }}
                       >
                         <div className="relative h-28 overflow-hidden bg-paper2 sm:h-32">
@@ -563,7 +563,7 @@ export function ProofScene({ n }: { n?: string }) {
                 { k: "Cost per member, whole group", from: 825, to: 450, v: a, fmt: (n: number) => `$${Math.round(n)}` },
                 { k: "PMPM, catastrophic members", from: 6000, to: 3900, v: b, fmt: (n: number) => (n <= 3950 ? "<$4,000" : `$${Math.round(n).toLocaleString("en-US")}`) },
               ].map((r) => (
-                <div key={r.k} className="rounded-[1.25rem] border border-white/10 bg-white/[0.04] p-6 md:p-8">
+                <div key={r.k} className="rounded-[1.25rem] bg-white/[0.04] p-6 md:p-8">
                   <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-white/55">{r.k}</p>
                   <p className="mt-4 font-serif text-[clamp(3rem,7vw,5.5rem)] font-light leading-none text-cyan">{r.fmt(lerp(r.from, r.to, r.v))}</p>
                   <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/10">

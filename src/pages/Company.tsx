@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { Answer, PageHero, QuoteCard, SectionHead } from "@/components/Blocks";
 import { Arrow } from "@/components/Icons";
-import Photo, { Tag } from "@/components/Photo";
+import Photo, { Backdrop, Tag } from "@/components/Photo";
 import { partners, team, testimonials } from "@/data/site";
 import { InfographicSection, OutcomeTrend, YearLine, type Milestone as YearMilestone } from "@/components/infographics/Panels";
 import { ConnectivityDiagram } from "@/components/Connectivity";
@@ -133,7 +133,7 @@ export function About() {
             { to: "/our-team/", t: "Our team", d: "Healthcare operators, analysts and engineers with decades of experience." },
             { to: "/our-partnerships/", t: "Partnerships", d: "MedWell, Pluritem, Upswing, SIIA and AARC 360." },
           ].map((c) => (
-            <Link key={c.to} to={c.to} className="card group p-8 hover:border-navy" data-reveal>
+            <Link key={c.to} to={c.to} className="card group p-8" data-reveal>
               <h2 className="h-card group-hover:text-navy">{c.t}</h2>
               <p className="mt-3 text-[15px] text-ink2">{c.d}</p>
               <span className="mt-6 inline-flex text-navy"><Arrow className="h-5 w-5 transition-transform group-hover:translate-x-1" /></span>
@@ -226,13 +226,14 @@ export function WhyHcrm() {
         </div>
       </section>
 
-      <section className="wrap py-24">
+      <section className="wrap relative isolate overflow-clip py-24">
+        <Backdrop name="analysts" className="-right-6 top-6 h-[24rem] w-[31%]" />
         <SectionHead
           eyebrow="Buyer's guide"
           title="Key considerations when choosing a healthcare analytics company."
           lede="Start with your goals. Why do you need an analytics vendor, and why now? Is it cost, workforce health, productivity? Then narrow the field:"
         />
-        <dl className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule md:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-rule md:grid-cols-2 lg:grid-cols-3">
           {considerations.map(([k, v]) => (
             <div key={k} className="bg-paper p-8" data-reveal>
               <dt className="font-serif text-[1.35rem]">{k}</dt>

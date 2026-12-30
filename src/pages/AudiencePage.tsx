@@ -4,7 +4,7 @@ import { Answer, Checklist, FaqList, PageHero, SectionHead, Timeline } from "@/c
 import { Arrow } from "@/components/Icons";
 import { audienceBySlug, audienceGroups, audiencesInGroup } from "@/data/audiences";
 import { solutionBySlug } from "@/data/solutions";
-import Photo, { Tag } from "@/components/Photo";
+import Photo, { Backdrop, Tag } from "@/components/Photo";
 import { audiencePhoto } from "@/data/photos";
 import { InfographicSection, ServiceInfographic } from "@/components/infographics/Panels";
 import { PeopleBand, type BandChip } from "@/components/People";
@@ -56,6 +56,23 @@ const groupBand: Record<string, { photo: PhotoKey; eyebrow: string; title: strin
       { face: "analyst", label: "Outcome report", value: "Cost below predicted, month by month", ring: "safe", dark: true },
     ],
   },
+};
+
+// Faint photos behind the rows that would otherwise be blank (Backdrop): [What's in the box, FAQ]. Always people
+// at work in healthcare risk management, matched to the audience (clinicians and care managers, benefits advisors,
+// underwriters, plan administrators, analysts), and none repeats a photo already on that audience's page.
+const backdrops: Record<string, [PhotoKey, PhotoKey]> = {
+  "health-insurance-consultants-2": ["boardroom", "laptop"],
+  "third-party-administrators-2": ["brokers", "laptop"],
+  "self-funded-employers-2": ["brokers", "careTeam"],
+  "insurance-companies-with-fully-insured-plans-2": ["brokers", "analysts"],
+  "health-plans-2": ["careTeam", "consult"],
+  "stop-loss-carriers-and-captives-2": ["boardroom", "laptop"],
+  "clinics-and-healthcare-providers-2": ["clinicVisit", "careTeam"],
+  "employer-clinics-page": ["bloodPressure", "nurse"],
+  "accountable-care-organizations-2": ["careTeam", "clinicVisit"],
+  "population-health-management-teams-2": ["nurse", "clinicVisit"],
+  "health-management-mendors": ["careTeam", "analysts"],
 };
 
 export default function AudiencePage({ slug }: { slug: string }) {
@@ -134,8 +151,9 @@ export default function AudiencePage({ slug }: { slug: string }) {
       </InfographicSection>
 
       {/* Capabilities */}
-      <section className="wrap grid gap-14 py-24 lg:grid-cols-12">
-        <div className="lg:col-span-4" data-reveal>
+      <section className="wrap grid gap-14 overflow-clip py-24 lg:grid-cols-12">
+        <div className="relative isolate lg:col-span-4" data-reveal>
+          <Backdrop name={backdrops[a.slug]?.[0] ?? "careTeam"} className="-left-10 right-0 top-36 bottom-0" />
           <p className="eyebrow">Reporting capabilities</p>
           <h2 className="h-section mt-3">What's in the box.</h2>
         </div>
@@ -152,7 +170,7 @@ export default function AudiencePage({ slug }: { slug: string }) {
             {a.solutions.map((sl) => {
               const s = solutionBySlug(sl);
               return (
-                <Link key={sl} to={`/${sl}/`} className="card group flex flex-col justify-between p-7 hover:border-navy" data-reveal>
+                <Link key={sl} to={`/${sl}/`} className="card group flex flex-col justify-between p-7" data-reveal>
                   <div>
                     <span className="font-mono text-[11px] uppercase tracking-eyebrow text-cyan-deep">{s.kicker}</span>
                     <h3 className="h-card mt-2 group-hover:text-navy">{s.name}</h3>
@@ -168,7 +186,7 @@ export default function AudiencePage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <FaqList faqs={a.faqs} />
+      <FaqList faqs={a.faqs} photo={backdrops[a.slug]?.[1]} />
 
       {siblings.length > 0 && (
         <section className="border-t border-rule">

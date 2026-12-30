@@ -201,7 +201,7 @@ export function PeopleRow({
         {rows.map((row, r) => (
           <ul key={r} className={`flex w-max gap-5 ${r ? "drift-r pl-[18vw]" : "drift-l pl-[4vw]"}`}>
             {row.map((p) => (
-              <li key={p.face} className="flex w-[19rem] shrink-0 items-center gap-4 rounded-2xl border border-rule bg-white p-3 pr-5 shadow-[0_18px_40px_-30px_rgba(11,27,43,0.5)]">
+              <li key={p.face} className="flex w-[19rem] shrink-0 items-center gap-4 rounded-2xl bg-white p-3 pr-5 shadow-[0_18px_40px_-30px_rgba(11,27,43,0.5)]">
                 <PortraitTile name={p.face} />
                 <div className="min-w-0">
                   <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-cyan-deep">{p.role}</p>

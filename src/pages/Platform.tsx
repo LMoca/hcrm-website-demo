@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { Answer, Checklist, FaqList, PageHero, SectionHead } from "@/components/Blocks";
-import Photo, { Tag } from "@/components/Photo";
+import Photo, { Backdrop, Tag } from "@/components/Photo";
 import { ConnectivityDiagram } from "@/components/Connectivity";
 import { Arrow } from "@/components/Icons";
 import { solutions } from "@/data/solutions";
@@ -134,7 +134,7 @@ export default function Platform() {
       <section className="border-b border-rule bg-white">
         <div className="wrap py-24">
           <SectionHead eyebrow="HRM risk measures" title="What the model tells you about each member." />
-          <dl className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule md:grid-cols-2 lg:grid-cols-3">
+          <dl className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-rule md:grid-cols-2 lg:grid-cols-3">
             {measures.map(([k, v], i) => (
               <div key={k} className="bg-white p-8" data-reveal style={{ transitionDelay: `${i * 60}ms` }}>
                 <dt className="font-serif text-[1.35rem]">{k}</dt>
@@ -145,8 +145,9 @@ export default function Platform() {
         </div>
       </section>
 
-      <section className="wrap grid gap-14 py-24 lg:grid-cols-2">
-        <div data-reveal>
+      <section className="wrap grid gap-14 overflow-clip py-24 lg:grid-cols-2">
+        <div className="relative isolate" data-reveal>
+          <Backdrop name="laptop" className="-left-10 right-10 top-56 bottom-0" />
           <p className="eyebrow">Deployment</p>
           <h2 className="h-section mt-3">Standalone, or part of your stack.</h2>
           <p className="lede mt-5">Smaller organizations use HRM as their complete analytics solution. Larger ones plug it into the systems they already run.</p>
@@ -191,7 +192,7 @@ export default function Platform() {
         </div>
       </section>
 
-      <FaqList faqs={platformFaqs} title="About the platform" />
+      <FaqList faqs={platformFaqs} title="About the platform" photo="consult" />
     </Layout>
   );
 }

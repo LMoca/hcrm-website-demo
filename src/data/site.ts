@@ -1,4 +1,5 @@
 // Facts in this file are taken from hcrm.net (October 2026 crawl) unless marked TODO.
+import { cms } from "./cms";
 
 export const SITE = {
   origin: "https://hcrm.net",
@@ -20,6 +21,8 @@ export const SITE = {
     "With our proprietary predictive analytics software, Health Risk Monitor, we will help improve the health of your employees and reduce cost.",
   // Same share image URL as the live site (Yoast og:image). TODO [client]: a 1200x630 image would display better.
   ogImage: "/wp-content/uploads/2025/06/HCRM-Logo-Full-Name-Horizontal.png",
+  // Settings → Website details in the CMS, where filled in (an empty box keeps the value above)
+  ...cms?.settings,
 };
 
 export const CTA_LABEL = "Start a conversation";

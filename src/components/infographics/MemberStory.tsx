@@ -212,7 +212,7 @@ export default function MemberStory() {
 
           {/* Visual */}
           <div className="order-1 min-h-0 lg:order-2 lg:col-span-8">
-            <div className="relative h-[44vh] rounded-[1.25rem] border border-white/10 bg-white/[0.03] lg:h-full lg:max-h-[78vh]">
+            <div className="relative h-[44vh] rounded-[1.25rem] bg-white/[0.03] lg:h-full lg:max-h-[78vh]">
               <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 font-mono text-[10.5px] uppercase tracking-[0.12em] md:px-5">
                 <span className="text-cyan">Health Risk Monitor · Stage {storySteps[stage].n}</span>
                 <span className="flex items-center gap-3 text-white/55">
